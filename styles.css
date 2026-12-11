@@ -148,6 +148,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip.fixture { background: var(--paper); color: #8f2c14; border-color: #efc4b8; }
 .chip.rs-saved { background: var(--sand-20); } .chip.rs-sent { background: var(--green-10); color: var(--teal); }
 .chip.rs-seen { background: var(--yellow-20); color: #7a540a; } .chip.rs-answered { background: var(--green); color: #fff; } .chip.rs-failed { background: #f9e3dc; color: #8f2c14; }
+.chip.dlv-delivered { background: var(--green-20); border-color: transparent; color: var(--green-dark); }
+.chip.dlv-partial { background: var(--yellow-20); border-color: #efd9a6; color: #7a540a; }
+.chip.dlv-pending { background: var(--sand-20); color: var(--ink); }
+.member-detail .loan { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.member-detail .loan h3 { margin: 0 0 4px; font-size: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .chip-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; font-weight: 600; white-space: nowrap; color: var(--ink); }
@@ -256,6 +261,9 @@ input.pin { font-size: 1.6rem; letter-spacing: .5em; text-align: center; font-va
 .ranked { list-style: none; padding: 0; margin: 14px 0 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .ranked li + li { border-top: 1px solid var(--line-2); }
 .ranked button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border: 0; background: var(--paper); cursor: pointer; text-align: left; }
+.no-acres { margin-top: 18px; } .no-acres h3 { margin: 0 0 4px; font-size: 1rem; }
+.no-acres .ranked button { grid-template-columns: 1fr auto; }
+.no-acres .rk-val { color: var(--green-dark); font-weight: 600; font-size: .9rem; }
 .rank { font-family: var(--display); font-weight: 800; color: var(--muted); font-size: 1.2rem; }
 .rk-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .rk-bar { height: 8px; background: var(--sand-20); border-radius: 999px; overflow: hidden; } .rk-bar span { display: block; height: 100%; background: var(--zaituni); }

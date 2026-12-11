@@ -415,5 +415,21 @@
  "flag.keep_voice_audio": "Hifadhi sauti asilia pamoja na ripoti",
  "flag.log_contact_attempts": "Rekodi majaribio ya kupiga simu na SMS",
  "flag.yield_estimate_enabled": "Makadirio ya mavuno",
- "flag.demo_controls": "Ukurasa huu wa majaribio"
+ "flag.demo_controls": "Ukurasa huu wa majaribio",
+ "members.delivered": "wamepokea pembejeo",
+ "members.no_visit_yet": "Bado haijarekodiwa",
+ "members.loan": "Mkopo",
+ "members.loan_product": "Aina ya mkopo",
+ "members.enrolled_on": "Alijiandikisha",
+ "members.delivery": "Pembejeo",
+ "members.loan_amount": "Thamani ya mkopo",
+ "members.repaid": "Amerejesha",
+ "members.balance": "Salio",
+ "members.loan_source": "Kutoka Odoo, 11 Des 2026.",
+ "delivery.delivered": "Amepokea",
+ "delivery.partial": "Amepokea sehemu",
+ "delivery.pending": "Bado kupokea",
+ "yield.no_acres_title": "Wakulima {n} bila ekari",
+ "yield.no_acres_hint": "Ekari hazimo kwenye Odoo. Gusa mkulima kuweka ekari ili makadirio yahesabiwe.",
+ "yield.add_acres": "Weka ekari"
 }

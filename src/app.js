@@ -5,6 +5,7 @@ import { IdbKV, MemoryKV } from './core/store.js';
 import { Session, MetaStore } from './core/session.js';
 import { SyncEngine } from './core/sync.js';
 import { mergeFlags, statusOf, memberFacts } from './core/rules.js';
+import { datasetPath } from './core/dataset.js';
 import { Backend } from './services/backend.js';
 import { LocalTransport, HttpTransport, ApiClient } from './services/transport.js';
 import { BrowserSpeechService } from './services/speech.js';
@@ -77,7 +78,7 @@ async function boot() {
     const http = new HttpTransport('api');
     transport = { send: (op, p, a) => { if (!a.adminKey && !online()) throw Object.assign(new Error('network'), { code: 'network' }); return http.send(op, p, a); } };
   } else {
-    const [register, members, workplan, content, advice] = await Promise.all(['register', 'members', 'workplan', 'content', 'advice'].map(f => json(`fixtures/${f}.json`)));
+    const [register, members, workplan, content, advice] = await Promise.all(['register', 'members', 'workplan', 'content', 'advice'].map(f => json(datasetPath(appConfig, f))));
     let saveT;
     const state = JSON.parse(localStorage.getItem('glapp.mockserver') || 'null') || undefined;
     backend = new Backend({ register, members, workplan, content, advice, flags: flagDefaults, appConfig, taskTypes }, {

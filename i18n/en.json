@@ -415,5 +415,21 @@
  "flag.keep_voice_audio": "Keep the original audio with reports",
  "flag.log_contact_attempts": "Log call and SMS attempts",
  "flag.yield_estimate_enabled": "Yield estimate",
- "flag.demo_controls": "This demo page"
+ "flag.demo_controls": "This demo page",
+ "members.delivered": "received inputs",
+ "members.no_visit_yet": "None recorded yet",
+ "members.loan": "Loan",
+ "members.loan_product": "Loan product",
+ "members.enrolled_on": "Enrolled on",
+ "members.delivery": "Inputs",
+ "members.loan_amount": "Loan value",
+ "members.repaid": "Repaid",
+ "members.balance": "Balance",
+ "members.loan_source": "From Odoo, 11 Dec 2026.",
+ "delivery.delivered": "Delivered",
+ "delivery.partial": "Partly delivered",
+ "delivery.pending": "Not yet delivered",
+ "yield.no_acres_title": "{n} farmers without acres",
+ "yield.no_acres_hint": "Odoo has no acreage. Tap a farmer to enter acres and the estimate will be worked out.",
+ "yield.add_acres": "Add acres"
 }

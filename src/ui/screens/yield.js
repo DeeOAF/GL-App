@@ -55,8 +55,15 @@ export async function yieldScreen(app) {
             h('b', {}, r.member.name),
             h('small', { class: 'muted' }, `${r.variety || app.t('yield.variety_unknown')} · ${app.t('yield.acres_n', { n: app.i18n.num(r.acres, 2) })}`),
             h('span', { class: 'rk-bar' }, h('span', { style: { width: `${((perAcre ? r.perAcre : r.total) / max) * 100}%` } }))),
-          h('span', { class: 'rk-val num' }, fmt(perAcre ? r.perAcre : r.total), h('small', {}, unit)))))) :
-        emptyState(app.t('yield.no_members', { crop: app.t(`crop.${state.crop}`) })),
+          h('span', { class: 'rk-val num' }, fmt(perAcre ? r.perAcre : r.total), h('small', {}, unit)))))) : null,
+      g.missing.length ? h('section', { class: 'no-acres' },
+        h('h3', {}, app.t('yield.no_acres_title', { n: g.missing.length })),
+        h('p', { class: 'hint' }, app.t('yield.no_acres_hint')),
+        h('ul', { class: 'ranked' }, g.missing.map(r => h('li', {},
+          h('button', { type: 'button', onClick: () => memberYieldSheet(app, r.member, state.crop) },
+            h('span', { class: 'rk-main' }, h('b', {}, r.member.name), h('small', { class: 'muted' }, r.variety || app.t('yield.variety_unknown'))),
+            h('span', { class: 'rk-val' }, app.t('yield.add_acres'))))))) : null,
+      !g.rows.length && !g.missing.length ? emptyState(app.t('yield.no_members', { crop: app.t(`crop.${state.crop}`) })) : null,
       h('p', { class: 'hint pad-b' }, app.t('yield.factor_version', { v: table.version }))));
 }
 

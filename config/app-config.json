@@ -21,5 +21,6 @@
   "SYNC_RETRY_MAX_MS": 300000,
   "SYNC_INTERVAL_MS": 120000,
   "YIELD_ACTUALS_RECORDED_BY": "gl",
+  "DATASET": "pilot",
   "unlock_rules": {}
 }

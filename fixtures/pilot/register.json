@@ -1,0 +1,777 @@
+{
+ "_label": "PILOT DATASET from Odoo (enrollments since 1 Oct 2026, pulled 11 Dec 2026). Group names are real. Every Group Leader name, phone number, PIN and activation code here is made up.",
+ "tas": [
+  {
+   "id": "ta-mk",
+   "name": "TA Mount Kenya (sample)"
+  },
+  {
+   "id": "ta-coast",
+   "name": "TA Coast (sample)"
+  }
+ ],
+ "groups": [
+  {
+   "id": "grp-p01",
+   "name": "325015_KATHAMBALANI GROUP",
+   "region": "Mount Kenya",
+   "glId": "gl-p01",
+   "activationDate": "2006-06-01",
+   "clientsInGroup": 17
+  },
+  {
+   "id": "grp-p02",
+   "name": "G3 2027",
+   "region": "Mount Kenya",
+   "glId": "gl-p02",
+   "activationDate": null,
+   "clientsInGroup": 11
+  },
+  {
+   "id": "grp-p03",
+   "name": "Githaraini Group",
+   "region": "Mount Kenya",
+   "glId": "gl-p03",
+   "activationDate": "2026-01-10",
+   "clientsInGroup": 24
+  },
+  {
+   "id": "grp-p04",
+   "name": "Hubu Ini A 2027",
+   "region": "Mount Kenya",
+   "glId": "gl-p04",
+   "activationDate": null,
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p05",
+   "name": "Ikiu One",
+   "region": "Mount Kenya",
+   "glId": "gl-p05",
+   "activationDate": "2025-11-17",
+   "clientsInGroup": 21
+  },
+  {
+   "id": "grp-p06",
+   "name": "Imagining Able Youths",
+   "region": "Mount Kenya",
+   "glId": "gl-p06",
+   "activationDate": "2025-11-06",
+   "clientsInGroup": 21
+  },
+  {
+   "id": "grp-p07",
+   "name": "Jafarmer Group",
+   "region": "Mount Kenya",
+   "glId": "gl-p07",
+   "activationDate": "2025-11-11",
+   "clientsInGroup": 23
+  },
+  {
+   "id": "grp-p08",
+   "name": "Kagongo KIANYAGA",
+   "region": "Mount Kenya",
+   "glId": "gl-p08",
+   "activationDate": "2025-12-08",
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p09",
+   "name": "KAKUYUNI FARMERS",
+   "region": "Mount Kenya",
+   "glId": "gl-p09",
+   "activationDate": "2025-09-26",
+   "clientsInGroup": 10
+  },
+  {
+   "id": "grp-p10",
+   "name": "Kambiti Farmers Group",
+   "region": "Mount Kenya",
+   "glId": "gl-p10",
+   "activationDate": "2026-01-23",
+   "clientsInGroup": 15
+  },
+  {
+   "id": "grp-p11",
+   "name": "KIBULINE KIERU",
+   "region": "Mount Kenya",
+   "glId": "gl-p11",
+   "activationDate": null,
+   "clientsInGroup": 11
+  },
+  {
+   "id": "grp-p12",
+   "name": "Kimuri Kiangatia Group",
+   "region": "Mount Kenya",
+   "glId": "gl-p12",
+   "activationDate": "2026-01-06",
+   "clientsInGroup": 25
+  },
+  {
+   "id": "grp-p13",
+   "name": "Kiriko Karatina T4",
+   "region": "Mount Kenya",
+   "glId": "gl-p13",
+   "activationDate": null,
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p14",
+   "name": "Kwaga Guoya  1",
+   "region": "Mount Kenya",
+   "glId": "gl-p14",
+   "activationDate": "2025-11-06",
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p15",
+   "name": "LIKONI TUPANDE FARMERS",
+   "region": "Mount Kenya",
+   "glId": "gl-p15",
+   "activationDate": "2026-11-23",
+   "clientsInGroup": 23
+  },
+  {
+   "id": "grp-p16",
+   "name": "Muchicha",
+   "region": "Mount Kenya",
+   "glId": "gl-p16",
+   "activationDate": null,
+   "clientsInGroup": 6
+  },
+  {
+   "id": "grp-p17",
+   "name": "NCURAINE",
+   "region": "Mount Kenya",
+   "glId": "gl-p17",
+   "activationDate": null,
+   "clientsInGroup": 13
+  },
+  {
+   "id": "grp-p18",
+   "name": "NDUIGA A 2027",
+   "region": "Mount Kenya",
+   "glId": "gl-p18",
+   "activationDate": null,
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p19",
+   "name": "Umoja MBURI",
+   "region": "Mount Kenya",
+   "glId": "gl-p19",
+   "activationDate": "2025-12-08",
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p20",
+   "name": "WENGA TUPANDE FARMERS",
+   "region": "Mount Kenya",
+   "glId": "gl-p20",
+   "activationDate": "2026-11-20",
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p21",
+   "name": "Dida Nyuki",
+   "region": "Coast",
+   "glId": "gl-p21",
+   "activationDate": "2026-01-21",
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p22",
+   "name": "HENZO GROUP FARMERS KAGOMBANI",
+   "region": "Coast",
+   "glId": "gl-p22",
+   "activationDate": "2025-11-11",
+   "clientsInGroup": 14
+  },
+  {
+   "id": "grp-p23",
+   "name": "JERUSALEM GROUP RARE",
+   "region": "Coast",
+   "glId": "gl-p23",
+   "activationDate": "2026-02-18",
+   "clientsInGroup": 25
+  },
+  {
+   "id": "grp-p24",
+   "name": "Jeza Ulole Kidutani",
+   "region": "Coast",
+   "glId": "gl-p24",
+   "activationDate": "2025-04-11",
+   "clientsInGroup": 17
+  },
+  {
+   "id": "grp-p25",
+   "name": "JEZAZHOMU TIMBONI FARMERS",
+   "region": "Coast",
+   "glId": "gl-p25",
+   "activationDate": "2025-12-20",
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p26",
+   "name": "JIFIKIRIE",
+   "region": "Coast",
+   "glId": "gl-p26",
+   "activationDate": "2025-11-17",
+   "clientsInGroup": 16
+  },
+  {
+   "id": "grp-p27",
+   "name": "KADZANDANI FARMERS SILALA",
+   "region": "Coast",
+   "glId": "gl-p27",
+   "activationDate": "2026-01-24",
+   "clientsInGroup": 17
+  },
+  {
+   "id": "grp-p28",
+   "name": "Maazo Madzo",
+   "region": "Coast",
+   "glId": "gl-p28",
+   "activationDate": "2025-11-17",
+   "clientsInGroup": 20
+  },
+  {
+   "id": "grp-p29",
+   "name": "Manda Farmers",
+   "region": "Coast",
+   "glId": "gl-p29",
+   "activationDate": "2026-11-23",
+   "clientsInGroup": 12
+  },
+  {
+   "id": "grp-p30",
+   "name": "Mazao Group",
+   "region": "Coast",
+   "glId": "gl-p30",
+   "activationDate": "2025-11-19",
+   "clientsInGroup": 15
+  },
+  {
+   "id": "grp-p31",
+   "name": "Mtu Ni Utu",
+   "region": "Coast",
+   "glId": "gl-p31",
+   "activationDate": "2025-11-17",
+   "clientsInGroup": 14
+  },
+  {
+   "id": "grp-p32",
+   "name": "MUJIBU FARMERS CHARO NGOMA",
+   "region": "Coast",
+   "glId": "gl-p32",
+   "activationDate": "2026-01-08",
+   "clientsInGroup": 15
+  },
+  {
+   "id": "grp-p33",
+   "name": "NAVIJEZA SILALA FARMERS",
+   "region": "Coast",
+   "glId": "gl-p33",
+   "activationDate": "2026-02-27",
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p34",
+   "name": "SILALA CREAM FARMERS",
+   "region": "Coast",
+   "glId": "gl-p34",
+   "activationDate": "2026-11-17",
+   "clientsInGroup": 14
+  },
+  {
+   "id": "grp-p35",
+   "name": "TUSIKIKE SELF HELP GROUP",
+   "region": "Coast",
+   "glId": "gl-p35",
+   "activationDate": "2026-12-09",
+   "clientsInGroup": 12
+  },
+  {
+   "id": "grp-p36",
+   "name": "Ufanisi Group Kizingo 2027",
+   "region": "Coast",
+   "glId": "gl-p36",
+   "activationDate": "2024-08-07",
+   "clientsInGroup": 12
+  },
+  {
+   "id": "grp-p37",
+   "name": "Umoja Ngamani",
+   "region": "Coast",
+   "glId": "gl-p37",
+   "activationDate": null,
+   "clientsInGroup": 19
+  },
+  {
+   "id": "grp-p38",
+   "name": "UPENDO DAWN MISUFINI KITENGWAN",
+   "region": "Coast",
+   "glId": "gl-p38",
+   "activationDate": "2026-01-27",
+   "clientsInGroup": 16
+  },
+  {
+   "id": "grp-p39",
+   "name": "UPENDO FARMERS SHIBE",
+   "region": "Coast",
+   "glId": "gl-p39",
+   "activationDate": "2025-11-25",
+   "clientsInGroup": 17
+  },
+  {
+   "id": "grp-p40",
+   "name": "UPENDO GROUP MISSIONS OF HOPE",
+   "region": "Coast",
+   "glId": "gl-p40",
+   "activationDate": "2025-11-18",
+   "clientsInGroup": 17
+  }
+ ],
+ "gls": [
+  {
+   "id": "gl-p01",
+   "name": "Kiongozi 01",
+   "phone": "0700000001",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p01",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p02",
+   "name": "Kiongozi 02",
+   "phone": "0700000002",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p02",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p03",
+   "name": "Kiongozi 03",
+   "phone": "0700000003",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p03",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p04",
+   "name": "Kiongozi 04",
+   "phone": "0700000004",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p04",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p05",
+   "name": "Kiongozi 05",
+   "phone": "0700000005",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p05",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p06",
+   "name": "Kiongozi 06",
+   "phone": "0700000006",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p06",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p07",
+   "name": "Kiongozi 07",
+   "phone": "0700000007",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p07",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p08",
+   "name": "Kiongozi 08",
+   "phone": "0700000008",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p08",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p09",
+   "name": "Kiongozi 09",
+   "phone": "0700000009",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p09",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p10",
+   "name": "Kiongozi 10",
+   "phone": "0700000010",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p10",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p11",
+   "name": "Kiongozi 11",
+   "phone": "0700000011",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p11",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p12",
+   "name": "Kiongozi 12",
+   "phone": "0700000012",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p12",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p13",
+   "name": "Kiongozi 13",
+   "phone": "0700000013",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p13",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p14",
+   "name": "Kiongozi 14",
+   "phone": "0700000014",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p14",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p15",
+   "name": "Kiongozi 15",
+   "phone": "0700000015",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p15",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p16",
+   "name": "Kiongozi 16",
+   "phone": "0700000016",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p16",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p17",
+   "name": "Kiongozi 17",
+   "phone": "0700000017",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p17",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p18",
+   "name": "Kiongozi 18",
+   "phone": "0700000018",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p18",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p19",
+   "name": "Kiongozi 19",
+   "phone": "0700000019",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-p19",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p20",
+   "name": "Kiongozi 20",
+   "phone": "0700000020",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-mk",
+   "groupId": "grp-p20",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p21",
+   "name": "Kiongozi 21",
+   "phone": "0700000021",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p21",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p22",
+   "name": "Kiongozi 22",
+   "phone": "0700000022",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p22",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p23",
+   "name": "Kiongozi 23",
+   "phone": "0700000023",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p23",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p24",
+   "name": "Kiongozi 24",
+   "phone": "0700000024",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p24",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p25",
+   "name": "Kiongozi 25",
+   "phone": "0700000025",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p25",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p26",
+   "name": "Kiongozi 26",
+   "phone": "0700000026",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p26",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p27",
+   "name": "Kiongozi 27",
+   "phone": "0700000027",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p27",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p28",
+   "name": "Kiongozi 28",
+   "phone": "0700000028",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p28",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p29",
+   "name": "Kiongozi 29",
+   "phone": "0700000029",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p29",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p30",
+   "name": "Kiongozi 30",
+   "phone": "0700000030",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p30",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p31",
+   "name": "Kiongozi 31",
+   "phone": "0700000031",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p31",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p32",
+   "name": "Kiongozi 32",
+   "phone": "0700000032",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p32",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p33",
+   "name": "Kiongozi 33",
+   "phone": "0700000033",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p33",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p34",
+   "name": "Kiongozi 34",
+   "phone": "0700000034",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p34",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p35",
+   "name": "Kiongozi 35",
+   "phone": "0700000035",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p35",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p36",
+   "name": "Kiongozi 36",
+   "phone": "0700000036",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p36",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p37",
+   "name": "Kiongozi 37",
+   "phone": "0700000037",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p37",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p38",
+   "name": "Kiongozi 38",
+   "phone": "0700000038",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p38",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p39",
+   "name": "Kiongozi 39",
+   "phone": "0700000039",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-coast",
+   "groupId": "grp-p39",
+   "status": "active",
+   "activationCode": "111111"
+  },
+  {
+   "id": "gl-p40",
+   "name": "Kiongozi 40",
+   "phone": "0700000040",
+   "pin": "1234",
+   "arm": "gl_tool_b",
+   "taId": "ta-coast",
+   "groupId": "grp-p40",
+   "status": "active",
+   "activationCode": "111111"
+  }
+ ]
+}

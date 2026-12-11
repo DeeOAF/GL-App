@@ -2,6 +2,8 @@
 // errors. Needs Playwright (not a project dependency). Start a server first, then:
 //   node e2e/smoke.mjs http://localhost:8080/ [screenshotDir]
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { datasetPath } from '../src/core/dataset.js';
 const { chromium } = createRequire(import.meta.url)('playwright'); // global install is fine (uses NODE_PATH)
 
 const BASE = process.argv[2] || 'http://localhost:8080/';
@@ -38,7 +40,7 @@ async function run(name, viewport, gl) {
     await page.waitForSelector('.pl.st-done');
   });
   await step('members', async () => { await page.click('a.tab[href="#/members"]'); await page.waitForSelector('.mcard'); await shot('05-members'); await page.click('.mcard-main >> nth=0'); await page.waitForSelector('.member-detail'); await shot('06-member'); await page.keyboard.press('Escape'); });
-  await step('yield', async () => { await page.click('a.tab[href="#/yield"]'); await page.waitForSelector('.big-figure'); await shot('07-yield'); await page.click('.chip-btn:has-text("Pilipili")'); await page.waitForSelector('.ranked'); await page.click('.ranked button'); await page.waitForSelector('.harvest'); await shot('08-chilli'); await page.keyboard.press('Escape'); });
+  await step('yield', async () => { await page.click('a.tab[href="#/yield"]'); await page.waitForSelector('.big-figure'); await shot('07-yield'); await page.click('.chip-btn:has-text("Pilipili")'); await page.waitForSelector('.ranked, .empty'); if (await page.$('.ranked button')) { await page.click('.ranked button'); await page.waitForSelector('.sheet-panel'); await shot('08-chilli'); await page.keyboard.press('Escape'); } });
   await step('msaidizi off', async () => { await page.click('a.tab[href="#/msaidizi"]'); await page.waitForSelector('.soon'); await shot('09-msaidizi-soon'); });
   await step('trainings', async () => {
     await page.click('a.tab[href="#/trainings"]'); await page.waitForSelector('.crop-card'); await shot('10-trainings');
@@ -77,7 +79,11 @@ async function run(name, viewport, gl) {
   await browser.close();
 }
 
-const GLS = [{ phone: '0700000001', pin: '1234', code: '111111' }, { phone: '0700000003', pin: '3456', code: '333333' }];
+// Log in as the first and last GL of whichever dataset config/app-config.json selects.
+const root = new URL('../', import.meta.url);
+const cfg = JSON.parse(fs.readFileSync(new URL('config/app-config.json', root), 'utf8'));
+const { gls } = JSON.parse(fs.readFileSync(new URL(datasetPath(cfg, 'register'), root), 'utf8'));
+const GLS = [gls[0], gls[gls.length - 1]].map(g => ({ phone: g.phone, pin: g.pin, code: g.activationCode }));
 let i = 0;
 for (const [n, v] of Object.entries(VIEWPORTS)) await run(n, v, GLS[i++]);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

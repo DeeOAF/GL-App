@@ -2,6 +2,7 @@
 // for the admin interface (section 3) and the TA side of the queue while those are mocks.
 import { h, icon } from '../dom.js';
 import { seg, toast, confirmSheet, field, select } from '../components.js';
+import { datasetPath } from '../../core/dataset.js';
 
 export async function settingsScreen(app) {
   const st = await app.sync.status();
@@ -64,7 +65,7 @@ export async function demoScreen(app) {
     try {
       [gls, queue, mel, audit, flags] = await Promise.all([admin('admin.list'), admin('ta.queue', {}), admin('mel.completion', {}), admin('admin.audit', { limit: 15 }), admin('admin.flags')]);
     } catch (err) { blocks.push(h('p', { class: 'form-err' }, app.t('demo.need_key'))); wrap.replaceChildren(...blocks); return; }
-    const pins = app.mode === 'local' ? Object.fromEntries((await fetch('fixtures/register.json').then(r => r.json())).gls.map(g => [g.id, g.pin])) : {};
+    const pins = app.mode === 'local' ? Object.fromEntries((await fetch(datasetPath(app.cfg, 'register')).then(r => r.json())).gls.map(g => [g.id, g.pin])) : {};
     const act = async (op, p, msg) => { try { const r = await admin(op, p); toast(msg || app.t('demo.done')); return r; } catch (e) { toast(app.t(`error.${e.code}`), 'warn'); } finally { draw(); } };
 
     blocks.push(h('section', { class: 'card' }, h('h2', {}, app.t('demo.accounts')), h('p', { class: 'hint' }, app.t('demo.accounts_text')),

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Backend } from './src/services/backend.js';
 import { createLogger } from './src/core/log.js';
+import { datasetPath } from './src/core/dataset.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
@@ -17,10 +18,11 @@ const MAX_BODY = 12 * 1024 * 1024; // photos and audio arrive base64-encoded
 const log = createLogger((l) => process.stdout.write(l + '\n'), { svc: 'gl-app-mock' });
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
+const appConfig = read('config/app-config.json');
 const fx = {
-  register: read('fixtures/register.json'), members: read('fixtures/members.json'), workplan: read('fixtures/workplan.json'),
+  register: read(datasetPath(appConfig, 'register')), members: read(datasetPath(appConfig, 'members')), workplan: read(datasetPath(appConfig, 'workplan')),
   content: read('fixtures/content.json'), advice: read('fixtures/advice.json'), flags: read('config/flags.json'),
-  appConfig: read('config/app-config.json'), taskTypes: read('config/task-types.json'),
+  appConfig, taskTypes: read('config/task-types.json'),
 };
 let state;
 try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { state = undefined; }

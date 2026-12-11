@@ -28,20 +28,21 @@ export function estimate(table, { crop, region, variety, acres }) {
 
 /** Group view: members growing the crop, ranked by estimate. */
 export function groupEstimate(table, members, crop, region, overrides = {}) {
-  const rows = [];
+  const rows = [], missing = []; // missing: grows the crop but has no acreage yet
   for (const m of members) {
     for (const p of m.crops || []) {
       if (p.crop !== crop) continue;
       const o = overrides[`${m.id}:${crop}`] || {};
       const e = estimate(table, { crop, region, variety: o.variety ?? p.variety, acres: o.acres ?? p.acres });
       if (e) rows.push({ member: m, variety: o.variety ?? p.variety, ...e });
+      else missing.push({ member: m, variety: o.variety ?? p.variety });
     }
   }
   rows.sort((a, b) => b.total - a.total);
   const sum = (k) => rows.reduce((s, r) => s + r[k], 0);
   const acres = sum('acres');
   return {
-    crop, rows, acres,
+    crop, rows, missing, acres,
     total: sum('total'), low: sum('low'), high: sum('high'),
     perAcre: acres ? sum('total') / acres : 0,
     unit: table.crops[crop]?.unit,

@@ -4,8 +4,11 @@ A standalone project, separate from Work Planning and the Farm Planner.
 
 An offline-first mobile web app (PWA) for Group Leaders, for smartphones and tablets. Built from
 *GL App: Build Specification v0.1* (9 December 2026). Kiswahili by default, English on one tap.
-Every external system runs on **mock adapters** with **fictional fixtures**: nothing here is real
-farmer data, real agronomy or real yield factors.
+Every external system runs on **mock adapters**. The app starts from the **pilot dataset**
+(`fixtures/pilot/`): 40 real Mount Kenya and Coast groups from Odoo, with their real loan products,
+enrollment dates, delivery status and repayment. Group names are real; **every farmer and Group
+Leader name and phone number is replaced with a code**. Training content, advice and yield factors
+are still placeholders, not real agronomy.
 
 Defaults for every TO CONFIRM item are in [`DECISIONS.md`](DECISIONS.md).
 
@@ -27,15 +30,28 @@ HTTP the app still works but falls back to typing.
 with any static server, for example `python3 -m http.server 8080`, or deploy the repo to Vercel (static, no build
 step; `vercel.json` is included). The app detects that there is no `/api` and switches to in-browser mocks.
 
-### Try it (fictional accounts)
+### Try it (pilot dataset)
 
-| GL | Phone | PIN | Activation code (first login on a device) |
-|---|---|---|---|
-| Neema Mfano (Region North, TA 1) | 0700000001 | 1234 | 111111 |
-| Baraka Mfano (Region North, TA 1) | 0700000002 | 2345 | 222222 |
-| Zawadi Mfano (Region South, TA 2) | 0700000003 | 3456 | 333333 |
+Each of the 40 groups has a made-up Group Leader login: phone `07000000NN`, where NN is the group
+number below, PIN `1234`, activation code `111111` (first login on a device).
 
-Codes are one-time. Issue a new one with `node admin.js issue-code gl-001` or on the demo controls page.
+| NN | Region | Groups |
+|---|---|---|
+| 01–20 | Mount Kenya | e.g. 01 325015_KATHAMBALANI GROUP (MK B 2026 SR), 02 G3 2027 (chilli), 12 Kimuri Kiangatia Group (part delivered), 16 Muchicha (all delivered) |
+| 21–40 | Coast | e.g. 21 Dida Nyuki, 29 Manda Farmers, 40 UPENDO GROUP MISSIONS OF HOPE |
+
+The full list is in `fixtures/pilot/register.json`. Codes are one-time. Issue a new one with
+`node admin.js issue-code gl-p01` or on the demo controls page.
+
+The original fictional fixtures (`fixtures/*.json`, logins 0700000001 / 1234 / 111111 and so on) are kept for
+the tests; set `"DATASET": "fictional"` in `config/app-config.json` to run the app on them.
+
+### Rebuilding the pilot dataset from Odoo
+
+`node scripts/build-pilot-dataset.mjs <orders.json> <lines.json> <groups_meta.json>` rebuilds
+`fixtures/pilot/` from Odoo exports (the script header lists the fields). The exports hold real names
+and phone numbers: **keep them outside this repo** and delete them after the build. Only the
+de-identified output is committed.
 
 **Demo controls** (link under the login form, or `#/demo`) stand in for the admin tool and the TA side:
 simulate no network, unlock or reset PINs, deactivate a GL (their phone wipes on its next sync), switch
@@ -81,7 +97,9 @@ node e2e/smoke.mjs http://localhost:8080/
 | `src/services/speech.js` | SpeechService (browser and mock) and the optional audio keeper |
 | `src/services/backend.js` | The app's backend on mocks: auth, scoping, event intake, audit, MEL |
 | `config/` | Every tunable default and rule (flags, status rules, evidence per task type, yield factors) |
-| `fixtures/` | Fictional register, members, weekly plans, placeholder content and advice |
+| `fixtures/pilot/` | Pilot dataset from Odoo (de-identified): register, members with loans, weekly plans |
+| `fixtures/` | Fictional register, members and weekly plans (used by the tests); placeholder content and advice |
+| `scripts/build-pilot-dataset.mjs` | Builds `fixtures/pilot/` from Odoo exports |
 | `i18n/` | `sw.json` and `en.json` |
 
 ## Replacing a mock with a real system

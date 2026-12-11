@@ -1,0 +1,1307 @@
+{
+ "_label": "GENERATED weekly plans for the pilot dataset: tasks chosen from each group's Odoo figures. Placeholder until the workplanning service is live.",
+ "plans": {
+  "gl-p01": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0101",
+     "m-p0102",
+     "m-p0103",
+     "m-p0104",
+     "m-p0105"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p02": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0201",
+     "m-p0202",
+     "m-p0203",
+     "m-p0204",
+     "m-p0205"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p03": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0301",
+     "m-p0302",
+     "m-p0303",
+     "m-p0304",
+     "m-p0305"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p04": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0401",
+     "m-p0402",
+     "m-p0407",
+     "m-p0408",
+     "m-p0409"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p05": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0501",
+     "m-p0502",
+     "m-p0503",
+     "m-p0504",
+     "m-p0505"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p06": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0601",
+     "m-p0602",
+     "m-p0603",
+     "m-p0604",
+     "m-p0605"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p07": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0701",
+     "m-p0702",
+     "m-p0703",
+     "m-p0704",
+     "m-p0706"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p08": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0802",
+     "m-p0803",
+     "m-p0804",
+     "m-p0805",
+     "m-p0807"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p09": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p0903",
+     "m-p0907",
+     "m-p0908",
+     "m-p0909",
+     "m-p0910"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p0901",
+     "m-p0902",
+     "m-p0904",
+     "m-p0905",
+     "m-p0906"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p10": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1001",
+     "m-p1002",
+     "m-p1003",
+     "m-p1004",
+     "m-p1005"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p1001",
+     "m-p1002",
+     "m-p1003",
+     "m-p1004",
+     "m-p1005"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p11": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1101",
+     "m-p1102",
+     "m-p1103",
+     "m-p1104",
+     "m-p1105"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p12": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1207",
+     "m-p1213",
+     "m-p1220",
+     "m-p1209",
+     "m-p1202"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p1201",
+     "m-p1202",
+     "m-p1203",
+     "m-p1204",
+     "m-p1205"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p13": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1301",
+     "m-p1302",
+     "m-p1304",
+     "m-p1305",
+     "m-p1306"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p14": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1401",
+     "m-p1402",
+     "m-p1403",
+     "m-p1404",
+     "m-p1407"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p15": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1511",
+     "m-p1512",
+     "m-p1513",
+     "m-p1516",
+     "m-p1517"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p1501",
+     "m-p1503",
+     "m-p1504",
+     "m-p1505",
+     "m-p1506"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p16": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1601",
+     "m-p1602",
+     "m-p1603",
+     "m-p1604",
+     "m-p1605"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p1601",
+     "m-p1602",
+     "m-p1603",
+     "m-p1604",
+     "m-p1605"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p17": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1701",
+     "m-p1702",
+     "m-p1703",
+     "m-p1704",
+     "m-p1705"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p18": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1801",
+     "m-p1802",
+     "m-p1803",
+     "m-p1804",
+     "m-p1805"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p19": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p1901",
+     "m-p1902",
+     "m-p1903",
+     "m-p1904",
+     "m-p1906"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p20": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2001",
+     "m-p2011",
+     "m-p2014",
+     "m-p2002",
+     "m-p2009"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   },
+   {
+    "id": "p-3",
+    "taskType": "farm_visit",
+    "task": {
+     "sw": "Tembelea wakulima waliopokea pembejeo",
+     "en": "Visit farmers who have received their inputs"
+    },
+    "farmerIds": [
+     "m-p2002",
+     "m-p2003",
+     "m-p2004",
+     "m-p2005",
+     "m-p2006"
+    ],
+    "dueDay": 3,
+    "weight": 3
+   }
+  ],
+  "gl-p21": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2101",
+     "m-p2102",
+     "m-p2103",
+     "m-p2106",
+     "m-p2107"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p22": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2201",
+     "m-p2202",
+     "m-p2203",
+     "m-p2204",
+     "m-p2205"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p23": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2302",
+     "m-p2303",
+     "m-p2304",
+     "m-p2305",
+     "m-p2306"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p24": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2401",
+     "m-p2402",
+     "m-p2403",
+     "m-p2404",
+     "m-p2406"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p25": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2501",
+     "m-p2502",
+     "m-p2503",
+     "m-p2504",
+     "m-p2505"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p26": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2601",
+     "m-p2602",
+     "m-p2603",
+     "m-p2604",
+     "m-p2605"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p27": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2701",
+     "m-p2702",
+     "m-p2703",
+     "m-p2704",
+     "m-p2705"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p28": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2801",
+     "m-p2802",
+     "m-p2803",
+     "m-p2804",
+     "m-p2805"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p29": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p2901",
+     "m-p2902",
+     "m-p2905",
+     "m-p2906",
+     "m-p2907"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p30": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3001",
+     "m-p3002",
+     "m-p3004",
+     "m-p3005",
+     "m-p3006"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p31": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3101",
+     "m-p3102",
+     "m-p3103",
+     "m-p3104",
+     "m-p3105"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p32": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3201",
+     "m-p3211",
+     "m-p3205",
+     "m-p3212",
+     "m-p3213"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p33": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3309",
+     "m-p3310",
+     "m-p3311",
+     "m-p3303",
+     "m-p3308"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p34": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3401",
+     "m-p3408",
+     "m-p3403",
+     "m-p3404",
+     "m-p3405"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p35": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3501",
+     "m-p3502",
+     "m-p3503",
+     "m-p3504",
+     "m-p3505"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p36": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3601",
+     "m-p3602",
+     "m-p3603",
+     "m-p3604",
+     "m-p3605"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p37": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3701",
+     "m-p3702",
+     "m-p3703",
+     "m-p3704",
+     "m-p3705"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p38": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3801",
+     "m-p3804",
+     "m-p3809",
+     "m-p3802",
+     "m-p3803"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p39": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p3908",
+     "m-p3910",
+     "m-p3914",
+     "m-p3913",
+     "m-p3901"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-p40": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-p4002",
+     "m-p4007",
+     "m-p4005",
+     "m-p4003",
+     "m-p4014"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ]
+ }
+}

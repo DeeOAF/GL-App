@@ -5,7 +5,8 @@ cite them in commits and tests). Defaults for TO CONFIRM items: DECISIONS.md. Ho
 
 ## Rules that must hold
 - No dependencies and no build step. ES modules served as files. `npm test` = `node --test test/*.test.js`.
-- All content is fictional or placeholder. Never add real-looking farmer data, agronomy, test questions, advice or yield factors.
+- Content is fictional or placeholder: never invent agronomy, test questions, advice or yield factors.
+- Real data only through `scripts/build-pilot-dataset.mjs`: group names, loan, delivery and repayment figures may be real; farmer and GL names, phone numbers and Odoo ids must never be committed. Raw Odoo exports stay outside the repo.
 - Every user-visible string goes through `app.t()` with keys in both `i18n/sw.json` and `i18n/en.json` (test/i18n.test.js enforces parity and that keys used in src/ui exist). Kiswahili is the default.
 - Anything TO CONFIRM is a named constant in `config/app-config.json`, a flag in `config/flags.json`, or a config file, and is listed in DECISIONS.md.
 - External systems only through the section 7 interfaces (`src/services/interfaces.js`); mocks in `src/services/mocks.js`; contract tests in `test/contracts.test.js`.
