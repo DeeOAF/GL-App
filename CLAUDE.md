@@ -4,7 +4,7 @@ Offline-first PWA for Group Leaders. Source of truth: the build spec (requiremen
 cite them in commits and tests). Defaults for TO CONFIRM items: DECISIONS.md. How to run: README.md.
 
 ## Rules that must hold
-- No dependencies and no build step. ES modules served as files. `npm test` = `node --test test/*.test.js`.
+- No build step. ES modules served as files. `npm test` = `node --test test/*.test.js`. The only dependency is `@anthropic-ai/sdk`, used server side only (`lib/`, `api/`, `server.js`); browser code under src/ never imports it.
 - Content is fictional or placeholder: never invent agronomy, test questions, advice or yield factors.
 - Real data only through `scripts/build-pilot-dataset.mjs`: group names, loan, delivery and repayment figures may be real; farmer and GL names, phone numbers and Odoo ids must never be committed. Raw Odoo exports stay outside the repo.
 - Every user-visible string goes through `app.t()` with keys in both `i18n/sw.json` and `i18n/en.json` (test/i18n.test.js enforces parity and that keys used in src/ui exist). Kiswahili is the default.
@@ -14,7 +14,7 @@ cite them in commits and tests). Defaults for TO CONFIRM items: DECISIONS.md. Ho
 - GL actions are events in the outbox (`app.enqueue(type, payload)`), each with an idempotency key; the server dedupes by `${glId}:${key}`. Event types are handled in `Backend.processEvent`.
 - Never log PINs, tokens, codes, names, phone numbers or free text: use `createLogger` (redacts by field name) and log ids only.
 - Local data is AES-GCM encrypted (`SecureStore`); the device key is wrapped by the PIN. Deactivation wipes.
-- Advice only from approved content with its version; no answer or low confidence means only "Send to TA". `ai_advice_enabled` stays off by default.
+- Advice: approved content with its version, or (ADVICE_SOURCE "ai") the Claude AI helper, always labelled "not approved" with sources and a check-with-your-TA line. No answer, AI unsure or low confidence means only "Send to TA". The API key (`ANTHROPIC_API_KEY`) lives only in server env; never send GPS, names or phones to the AI. See DECISIONS section 4.
 - Voice transcripts go into editable fields and are never auto-sent; voice must never block a task.
 - Look and feel: follow the tupande-design skill (poster bands + notebook sheets, Georama + Source Sans 3, 48px targets).
 - When adding a file under src/, add it to SHELL in `sw.js` (test/shell.test.js checks this).

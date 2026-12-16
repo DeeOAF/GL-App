@@ -14,7 +14,7 @@ Defaults for every TO CONFIRM item are in [`DECISIONS.md`](DECISIONS.md).
 
 ## Run it
 
-Needs Node 20 or later. No `npm install`: there are no dependencies.
+Needs Node 20 or later. Run `npm install` once (the only dependency is the Anthropic SDK, used server side by the Msaidizi AI helper).
 
 **With the mock server** (API over HTTP, health endpoint, state kept in `data/state.json`):
 
@@ -29,6 +29,22 @@ HTTP the app still works but falls back to typing.
 **Static, no server** (the mock backend runs inside the browser, saved in localStorage): serve the folder
 with any static server, for example `python3 -m http.server 8080`, or deploy the repo to Vercel (static, no build
 step; `vercel.json` is included). The app detects that there is no `/api` and switches to in-browser mocks.
+
+### Msaidizi AI helper (Claude with web search)
+
+When a GL asks Msaidizi a question, with or without a photo, the app sends it to Claude, which looks at the
+photo, searches trusted farming sources on the web and replies in Kiswahili and English with sources. The
+answer is labelled "AI advice, not approved" and the GL is told to check with the TA. Details and defaults:
+DECISIONS.md section 4.
+
+- **On Vercel:** add `ANTHROPIC_API_KEY` under Project, Settings, Environment Variables, then redeploy. The
+  function is `api/advice.js`. Turn on Deployment Protection, because in static mode the endpoint cannot check
+  the GL's login, and set a spend limit on the key in the Claude Console.
+- **With the mock server:** `ANTHROPIC_API_KEY=... ADMIN_KEY=... node server.js`. Without the key it uses the
+  placeholder fixtures.
+- **Static server (python):** there is no `api/advice`, so Msaidizi answers "no answer" and offers Send to TA.
+- Set `ADVICE_SOURCE` to `"mock"` in `config/app-config.json` to go back to the placeholder fixtures, or turn
+  off `ai_advice_enabled` to hide Msaidizi.
 
 ### Try it (pilot dataset)
 
@@ -96,6 +112,9 @@ node e2e/smoke.mjs http://localhost:8080/
 | `src/services/mocks.js` | Mock adapters for WorkplanService, GroupDataService, TaQueueService, LearningService, AdviceService, GlRegistry |
 | `src/services/speech.js` | SpeechService (browser and mock) and the optional audio keeper |
 | `src/services/backend.js` | The app's backend on mocks: auth, scoping, event intake, audit, MEL |
+| `src/services/advice-http.js` | Browser AdviceService that calls `api/advice` |
+| `lib/claude-advice.js` | Msaidizi AI helper: the Claude call (photo, web search), prompt, reply parsing, sources |
+| `api/advice.js` | Vercel function `POST /api/advice` (holds the API key) |
 | `config/` | Every tunable default and rule (flags, status rules, evidence per task type, yield factors) |
 | `fixtures/pilot/` | Pilot dataset from Odoo (de-identified): register, members with loans, weekly plans |
 | `fixtures/` | Fictional register, members and weekly plans (used by the tests); placeholder content and advice |

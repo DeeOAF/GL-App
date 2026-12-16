@@ -8,6 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - run: npm test
       - name: Syntax check of browser modules
-        run: for f in $(find src e2e -name '*.js' -o -name '*.mjs'); do node --check "$f"; done
+        run: for f in $(find src e2e lib api -name '*.js' -o -name '*.mjs'); do node --check "$f"; done

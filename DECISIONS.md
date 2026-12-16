@@ -47,6 +47,32 @@ below `ADVICE_MIN_CONFIDENCE` (0.75, placeholder), only "Send to TA" is offered,
 "share" for such a case. Flag `ai_advice_enabled` is **off**. The accuracy gate is operational, not code.
 "Share with the farmer" opens an SMS draft to the farmer if one was chosen; it never sends by itself.
 
+**Msaidizi AI helper (added 16 Dec 2026 at the product owner's request).** With `ADVICE_SOURCE: "ai"` the
+advice comes from Claude rather than the placeholder fixtures: the GL's photo, crop, area and note go to
+Claude, which searches the web (preferring KALRO, CABI PlantwisePlus, FAO, KEPHIS, PCPB, CIMMYT, ICIPE and
+extension pages) and replies with a diagnosis and up to 5 steps in Kiswahili and English, a confidence and
+its sources. This changes the spec's defaults in two places, on purpose:
+- Flag `ai_advice_enabled` is now **on** (AC7.1 said off). Turn it off from the admin CLI or demo controls.
+- The advice is **not approved content**. The card says "AI advice from the web, not approved", shows how sure
+  the AI is and the sources, and tells the GL to check with the TA before a farmer buys or sprays anything.
+  The prompt forbids doses and unregistered products. Every answer is still stored as a TA case.
+The rest of section 4 still holds: below `ADVICE_MIN_CONFIDENCE`, when the AI is unsure (unclear or non-crop
+photo), refuses, or fails, the GL sees "no answer" with a short reason and only "Send to TA".
+
+| Setting | Default | Where |
+|---|---|---|
+| `ADVICE_SOURCE` | `"ai"`; `"mock"` goes back to the placeholder fixtures | `config/app-config.json` |
+| Model | `claude-opus-5-5`, medium effort, up to 5 web searches per question; override with env `ADVICE_MODEL` | `lib/claude-advice.js` |
+| Refusal fallback | on: if a safety check declines, the API retries on a fallback model in the same call | `lib/claude-advice.js` |
+| API key | env `ANTHROPIC_API_KEY`, server side only (Vercel function `api/advice.js`, or `server.js`) | Vercel project settings |
+| Data sent to Anthropic | photo, crop, place name, note, app language. **GPS coordinates are removed first**; no farmer or GL names or phones | `buildUserContent()` |
+| Rate limit | 20 questions per 10 minutes per IP address, per function instance (best effort); env `ADVICE_MAX_PER_10MIN` | `api/advice.js` |
+| Who can call it | In static/Vercel mode the backend runs in the browser, so `api/advice` **cannot check the GL's login**. Keep the deployment behind Vercel Deployment Protection and set a monthly spend limit on the Anthropic key. In `server.js` mode it goes through the logged-in `advice.get` op | |
+
+**To confirm:** Agronomy/Technology sign-off on using web-sourced AI advice with GLs; whether photos may be sent
+to Anthropic under the farmer consent wording (today: covered by the "photos" consent only); whether to restrict
+answers to the One Acre Fund crop guides once they exist.
+
 ## 5. Evidence to mark a task done (AC8.4)
 `config/task-types.json`, per task type: `none | photo | note | photo_or_note`. Default `none`. The fixture
 sets `demo_plot_photo: photo` and `training_session: photo_or_note` to show the rule working.

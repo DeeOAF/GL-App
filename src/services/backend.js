@@ -30,7 +30,8 @@ export function createAdapters(fx, db, now) {
 export class Backend {
   /**
    * fx: { register, members, workplan, content, advice, flags, appConfig, taskTypes }
-   * opts: { state, adminKey, now, onChange, log, adapters }
+   * opts: { state, adminKey, now, onChange, log, adapters, advice }
+   * advice: an AdviceService that replaces the placeholder one (the Msaidizi AI helper).
    */
   constructor(fx, opts = {}) {
     this.fx = fx;
@@ -46,6 +47,7 @@ export class Backend {
     d.contacts ??= []; d.trainingPhotos ??= []; d.yieldActuals ??= []; d.yieldEstimates ??= []; d.yieldInputs ??= {};
     d.consents ??= []; d.threadIndex ??= {}; d.tests ??= []; d.changedAt ??= {};
     this.a = opts.adapters || createAdapters(fx, d, () => this.now());
+    if (opts.advice) this.a.advice = opts.advice;
     this.ready = this.seedCredentials();
   }
 
@@ -282,12 +284,15 @@ const OPS = {
     return c ? ok(c) : fail('invalid');
   },
 
-  async 'advice.get'({ crop, area, photo, note }, ctx) {
+  async 'advice.get'({ crop, area, photo, note, lang }, ctx) {
     const { gl, error } = await this.session(ctx); if (error) return fail(error);
     if (!this.flags().ai_advice_enabled) return fail('flag_off'); // AC7.1
-    const raw = await this.a.advice.getAdvice({ crop, area, photo, note });
-    // Never guess (NFR6): below the confidence bar the answer is treated as "no approved answer".
-    const result = raw.status === 'ok' && raw.confidence >= this.cfg.ADVICE_MIN_CONFIDENCE ? raw : { status: 'no_answer', contentVersion: raw.contentVersion, confidence: raw.confidence ?? null };
+    let raw;
+    try { raw = await this.a.advice.getAdvice({ crop, area, photo, note, lang }); }
+    catch (err) { this.log?.error('advice_failed', { message: err?.message }); raw = { status: 'no_answer', contentVersion: 'ai', kind: 'ai', reason: 'ai_error' }; }
+    // Never guess (NFR6): below the confidence bar the answer is treated as "no answer".
+    const result = raw.status === 'ok' && raw.confidence >= this.cfg.ADVICE_MIN_CONFIDENCE ? raw
+      : { status: 'no_answer', contentVersion: raw.contentVersion, confidence: raw.confidence ?? null, kind: raw.kind, reason: raw.status === 'ok' ? 'low_confidence' : raw.reason, sources: raw.sources };
     const { caseId } = await this.a.taQueue.submitEscalation({ glId: gl.id, taId: gl.taId, crop, area, photo, note: note || '', result, contentVersion: result.contentVersion, action: null, createdAt: this.iso() });
     this.audit(`gl:${gl.id}`, 'advice_case', caseId);
     return ok({ caseId, ...result });

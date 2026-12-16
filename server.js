@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { Backend } from './src/services/backend.js';
 import { createLogger } from './src/core/log.js';
 import { datasetPath } from './src/core/dataset.js';
+import { getClaudeAdvice, errorCode } from './lib/claude-advice.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
@@ -27,8 +28,15 @@ const fx = {
 let state;
 try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { state = undefined; }
 let saveTimer;
+// Msaidizi AI helper: Claude with web search when the key is set; otherwise the placeholder fixtures.
+const aiAdvice = appConfig.ADVICE_SOURCE === 'ai' && process.env.ANTHROPIC_API_KEY ? {
+  getAdvice: (input) => getClaudeAdvice(input, { log }).catch((err) => {
+    log.error('advice_ai_failed', { error: errorCode(err), status: err?.status });
+    return { status: 'no_answer', kind: 'ai', reason: errorCode(err), contentVersion: 'ai' };
+  }),
+} : undefined;
 const backend = new Backend(fx, {
-  state, adminKey: process.env.ADMIN_KEY || undefined, log,
+  state, adminKey: process.env.ADMIN_KEY || undefined, log, advice: aiAdvice,
   onChange: (db) => {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
@@ -78,5 +86,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
+  log.info('advice_source', { source: aiAdvice ? 'ai' : 'placeholder' });
   log.info('listening', { port: PORT, admin: process.env.ADMIN_KEY ? 'enabled' : 'disabled (set ADMIN_KEY)' });
 });

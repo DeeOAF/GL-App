@@ -13,7 +13,8 @@
 // LearningService   getCatalog(region) -> {version, crops:[{id,name,regions,inRegion,stages:[{id,order,name,lessons:[{id,title,minutes}]}]}]}
 //                   getCrop(cropId) -> {id,name,stages:[...with lesson bodies], test:{id,questions}}
 //                   submitTestResult(result) -> {accepted:true}
-// AdviceService     getAdvice({crop, area, photo, note}) -> {status:'ok', advice:{diagnosis,steps}, contentVersion, confidence} | {status:'no_answer', contentVersion}
+// AdviceService     getAdvice({crop, area, photo, note, lang}) -> {status:'ok', advice:{diagnosis,steps}, contentVersion, confidence} | {status:'no_answer', contentVersion}
+//                   AI adapters (HttpAdviceService, lib/claude-advice.js) add kind:'ai', sources:[{title,url}] and, for no_answer, reason.
 // SpeechService     isAvailable() -> boolean; start({lang, onPartial, onFinal, onError}) -> {stop()}   (client side, src/services/speech.js)
 // GlRegistry        list() -> Gl[]; get(id) -> Gl|null; findByPhone(phone) -> Gl|null; setStatus(id, status)
 //                   Gl = {id, name, phone, arm, taId, groupId, status:'active'|'deactivated'}

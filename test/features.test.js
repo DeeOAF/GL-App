@@ -36,10 +36,10 @@ test('AC9.4: unlock rules default to no gating', () => {
   assert.equal(isUnlocked('msaidizi', rules, [{ crop: 'maize', passed: true }]), true);
 });
 
-test('flags: defaults with typed overrides; AI advice is off by default (AC7.1)', () => {
+test('flags: defaults with typed overrides; AI advice is on for the pilot (DECISIONS section 4 overrides the AC7.1 default)', () => {
   const f = mergeFlags(readJson('config/flags.json'), { ai_advice_enabled: true, bogus: true, keep_voice_audio: 'yes' });
   assert.equal(f.ai_advice_enabled, true); assert.equal('bogus' in f, false); assert.equal(f.keep_voice_audio, true);
-  assert.equal(readJson('config/flags.json').ai_advice_enabled, false);
+  assert.equal(readJson('config/flags.json').ai_advice_enabled, true);
 });
 
 test('AC8.1: voice phrases propose a status in Kiswahili and English', () => {
@@ -92,6 +92,7 @@ test('AC7.1-AC7.4: advice is flag-gated, labelled with a content version, every 
   const d = await loggedIn(w);
   const call = (op, p) => w.backend.handle(op, p, { token: d.api.token });
   const photo = 'data:image/jpeg;base64,AAAA';
+  await adminCall(w, 'admin.setFlag', { flag: 'ai_advice_enabled', value: false });
   assert.equal((await call('advice.get', { crop: 'maize', area: 'Village X', photo })).error, 'flag_off');
   await adminCall(w, 'admin.setFlag', { flag: 'ai_advice_enabled', value: true });
   const okr = (await call('advice.get', { crop: 'maize', area: 'Village X', photo, note: 'majani' })).data;

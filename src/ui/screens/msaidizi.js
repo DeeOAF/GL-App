@@ -1,5 +1,8 @@
-// Ask Msaidizi (FR7, April, behind ai_advice_enabled). Advice comes only from approved content,
-// labelled with its version. With no approved answer the only action is "Send to TA" (NFR6).
+// Ask Msaidizi (FR7, behind ai_advice_enabled). Two kinds of answer:
+// - approved content, labelled with its version (ADVICE_SOURCE "mock": placeholder fixtures today);
+// - the AI helper (ADVICE_SOURCE "ai"): Claude looks at the photo and searches the web. It is labelled
+//   "AI advice, not approved", shows its confidence and sources, and always tells the GL to check with the TA.
+// With no answer, or low confidence, the only action is "Send to TA" (NFR6).
 import { h, icon } from '../dom.js';
 import { voiceField, photoPicker, field, select, getGps, toast, emptyState } from '../components.js';
 import { isUnlocked } from '../../core/rules.js';
@@ -7,6 +10,7 @@ import { randomId } from '../../core/crypto.js';
 
 const CROPS = ['maize', 'beans', 'soyabean', 'sunflower', 'chia', 'groundnuts', 'chilli'];
 let chat = [];
+const REASONS = ['model_unsure', 'low_confidence', 'refusal', 'unreadable', 'ai_not_configured', 'ai_busy', 'ai_unreachable', 'ai_error', 'ai_bad_request', 'bad_photo', 'too_large'];
 
 function comingSoon(app) {
   return h('div', { class: 'msaidizi' },
@@ -40,16 +44,23 @@ function adviceCard(app, res, { farmerPhone } = {}) {
   };
   if (res.status !== 'ok') {
     actions.append(h('button', { type: 'button', class: 'btn btn-yellow', onClick: () => act('send_to_ta') }, icon('send'), app.t('advice.send_ta')));
-    return h('div', { class: 'bubble bot no-answer' }, h('b', {}, app.t('advice.no_answer')), h('p', {}, app.t('advice.no_answer_text')), actions);
+    const why = res.kind === 'ai' && res.reason ? app.t(`advice.reason.${REASONS.includes(res.reason) ? res.reason : 'ai_error'}`) : '';
+    return h('div', { class: 'bubble bot no-answer' }, h('b', {}, app.t('advice.no_answer')), h('p', {}, app.t('advice.no_answer_text')),
+      why ? h('p', { class: 'hint' }, why) : null, actions);
   }
+  const ai = res.kind === 'ai';
   const text = [app.pick(res.advice.diagnosis), ...res.advice.steps.map(s => app.pick(s))].join('. ');
   actions.append(
     h('button', { type: 'button', class: 'btn btn-quiet', onClick: () => act('send_to_ta') }, icon('send'), app.t('advice.send_ta')),
     h('button', { type: 'button', class: 'btn btn-green', onClick: () => act('share_with_farmer') }, icon('people'), app.t('advice.share')));
   return h('div', { class: 'bubble bot' },
-    h('span', { class: 'approved' }, icon('tick', 'ic sm'), app.t('advice.approved', { v: res.contentVersion })),
+    ai ? h('span', { class: 'ai-label' }, icon('leaf', 'ic sm'), app.t('advice.ai_label', { pct: Math.round((res.confidence || 0) * 100) }))
+      : h('span', { class: 'approved' }, icon('tick', 'ic sm'), app.t('advice.approved', { v: res.contentVersion })),
     h('b', {}, app.pick(res.advice.diagnosis)),
     h('ol', {}, res.advice.steps.map(s => h('li', {}, app.pick(s)))),
+    ai && res.sources?.length ? h('details', { class: 'sources' }, h('summary', {}, app.t('advice.sources', { n: res.sources.length })),
+      h('ul', {}, res.sources.map(x => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title || new URL(x.url).host))))) : null,
+    ai ? h('p', { class: 'ai-note' }, app.t('advice.ai_check')) : null,
     app.flags().msaidizi_read_aloud ? h('button', { type: 'button', class: 'btn-link', onClick: () => speak(app, text) }, icon('sound'), app.t('advice.listen')) : null,
     h('p', { class: 'hint' }, app.t('advice.ta_sees')),
     actions);
@@ -79,7 +90,7 @@ export async function msaidiziScreen(app) {
     const wait = { node: h('div', { class: 'bubble bot' }, app.t('common.wait')) };
     chat.push(wait); draw();
     try {
-      const { data } = await app.api.call('advice.get', { crop: crop.value || null, area: app.session.profile?.region || '', photo: ph[0] || null, note: text });
+      const { data } = await app.api.call('advice.get', { crop: crop.value || null, area: app.session.profile?.region || '', photo: ph[0] || null, note: text, lang: app.i18n.lang });
       wait.node = adviceCard(app, data);
     } catch (err) {
       wait.node = h('div', { class: 'bubble bot' }, app.t(err.code === 'flag_off' ? 'msaidizi.soon_short' : 'advice.error'));
@@ -156,7 +167,7 @@ export async function adviceFlowScreen(app) {
         return;
       }
       try {
-        const { data } = await app.api.call('advice.get', { crop: s.crop, area, photo: photo.photos[0], note: text });
+        const { data } = await app.api.call('advice.get', { crop: s.crop, area, photo: photo.photos[0], note: text, lang: app.i18n.lang });
         out.replaceChildren(adviceCard(app, data, { farmerPhone: farmer?.phone }));
       } catch (err) {
         out.replaceChildren(h('div', { class: 'bubble bot' }, app.t('advice.error')));

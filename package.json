@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "GL App (LR27 pilot): offline-first PWA for Group Leaders. No dependencies.",
-  "engines": { "node": ">=20" },
+  "description": "GL App (LR27 pilot): offline-first PWA for Group Leaders. Anthropic SDK used server side for the Msaidizi AI helper.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/*.test.js",
     "admin": "node admin.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
   }
 }

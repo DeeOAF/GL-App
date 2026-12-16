@@ -7,6 +7,7 @@ import { SyncEngine } from './core/sync.js';
 import { mergeFlags, statusOf, memberFacts } from './core/rules.js';
 import { datasetPath } from './core/dataset.js';
 import { Backend } from './services/backend.js';
+import { HttpAdviceService } from './services/advice-http.js';
 import { LocalTransport, HttpTransport, ApiClient } from './services/transport.js';
 import { BrowserSpeechService } from './services/speech.js';
 import { h, icon, clear } from './ui/dom.js';
@@ -83,6 +84,7 @@ async function boot() {
     const state = JSON.parse(localStorage.getItem('glapp.mockserver') || 'null') || undefined;
     backend = new Backend({ register, members, workplan, content, advice, flags: flagDefaults, appConfig, taskTypes }, {
       state, adminKey: DEMO_ADMIN_KEY, log,
+      advice: appConfig.ADVICE_SOURCE === 'ai' ? new HttpAdviceService({ lang: () => i18n.lang }) : undefined,
       onChange: (db) => { clearTimeout(saveT); saveT = setTimeout(() => localStorage.setItem('glapp.mockserver', JSON.stringify(db)), 300); },
     });
     transport = new LocalTransport(backend, { online, latencyMs: 250 });

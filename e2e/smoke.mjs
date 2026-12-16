@@ -41,7 +41,7 @@ async function run(name, viewport, gl) {
   });
   await step('members', async () => { await page.click('a.tab[href="#/members"]'); await page.waitForSelector('.mcard'); await shot('05-members'); await page.click('.mcard-main >> nth=0'); await page.waitForSelector('.member-detail'); await shot('06-member'); await page.keyboard.press('Escape'); });
   await step('yield', async () => { await page.click('a.tab[href="#/yield"]'); await page.waitForSelector('.big-figure'); await shot('07-yield'); await page.click('.chip-btn:has-text("Pilipili")'); await page.waitForSelector('.ranked, .empty'); if (await page.$('.ranked button')) { await page.click('.ranked button'); await page.waitForSelector('.sheet-panel'); await shot('08-chilli'); await page.keyboard.press('Escape'); } });
-  await step('msaidizi off', async () => { await page.click('a.tab[href="#/msaidizi"]'); await page.waitForSelector('.soon'); await shot('09-msaidizi-soon'); });
+  await step('msaidizi', async () => { await page.click('a.tab[href="#/msaidizi"]'); await page.waitForSelector('.msaidizi'); await shot('09-msaidizi'); });
   await step('trainings', async () => {
     await page.click('a.tab[href="#/trainings"]'); await page.waitForSelector('.crop-card'); await shot('10-trainings');
     await page.click('.crop-card >> nth=0'); await page.waitForSelector('.guide'); await shot('11-guide');
@@ -74,7 +74,21 @@ async function run(name, viewport, gl) {
     await page.waitForTimeout(500);
     await page.evaluate(() => window.__glapp.sync.syncAll()); await page.waitForTimeout(800);
     await page.goto(BASE + '#/msaidizi/problem'); await page.waitForSelector('.crop-grid'); await shot('16-advice');
-    await page.evaluate(() => window.__glapp.api.call('admin.setFlag', { flag: 'ai_advice_enabled', value: false }, { admin: true }));
+  });
+  await step('ai advice card', async () => {
+    // Stands in for api/advice (no API key here): checks the screen renders an AI answer with its label and sources.
+    await page.route('**/api/advice', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, data: {
+      status: 'ok', kind: 'ai', contentVersion: 'ai:test', confidence: 0.82,
+      advice: { diagnosis: { sw: 'Mfano wa jibu la AI (jaribio)', en: 'Sample AI answer (test)' }, steps: [{ sw: 'Hatua ya mfano', en: 'Sample step' }] },
+      sources: [{ title: 'Example source', url: 'https://example.org/page' }] } }) }));
+    const r = await page.evaluate(async () => ({ mode: window.__glapp.mode, card: (await window.__glapp.api.call('advice.get', { crop: 'maize', area: 'Test', photo: 'data:image/jpeg;base64,AAAA', note: '' })).data }));
+    if (r.mode === 'local' && r.card.kind !== 'ai') throw new Error('expected AI advice in static mode');
+    await page.goto(BASE + '#/msaidizi'); await page.waitForSelector('.msaidizi');
+    if (r.mode === 'local' && await page.$('.composer')) {
+      await page.fill('.composer textarea', 'Majani ya mahindi yana madoa');
+      await page.click('.composer button[type=submit]'); await page.waitForSelector('.ai-label'); await shot('17-ai-advice');
+    }
+
   });
   await browser.close();
 }

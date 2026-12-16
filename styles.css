@@ -391,3 +391,10 @@ td.acts { display: flex; flex-wrap: wrap; gap: 6px; }
   .toasts { bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Msaidizi AI helper answers: clearly marked as not approved */
+.ai-label { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 700; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px; padding: 2px 8px; align-self: flex-start; }
+.ai-note { font-size: .85rem; color: var(--warn-ink); background: var(--warn-bg); border-radius: 8px; padding: 8px 10px; margin: 0; }
+.sources summary { cursor: pointer; font-weight: 700; color: var(--green-dark); font-size: .9rem; }
+.sources ul { margin: 6px 0 0; padding-left: 18px; font-size: .85rem; }
+.sources a { color: var(--green-dark); overflow-wrap: anywhere; }
