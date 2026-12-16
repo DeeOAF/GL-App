@@ -27,3 +27,15 @@ test('audit trail records who did what and when, without secrets', async () => {
   assert.ok(a.every(x => x.at && x.actor));
   assert.equal(JSON.stringify(a).includes('0000'), false);
 });
+
+test('colours come from the palette tokens in styles.css only', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const rootEnd = css.indexOf('}', css.indexOf(':root')) + 1;
+  const root = css.slice(0, rootEnd), rest = css.slice(rootEnd);
+  const hex = rest.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+  assert.deepEqual(hex, [], `hard-coded colours outside :root: ${hex.join(', ')}`);
+  const palette = new Set((root.match(/#[0-9a-fA-F]{6}\b/g) || []).map(c => c.toUpperCase()));
+  const rules = JSON.parse(fs.readFileSync(new URL('../config/status-rules.json', import.meta.url), 'utf8'));
+  for (const [k, c] of Object.entries(rules.colours)) assert.ok(palette.has(c.toUpperCase()), `status colour ${k} ${c} is not in the palette`);
+  for (const s of ['on_track', 'watch', 'needs_visit', 'done', 'partly_done', 'not_done']) assert.ok(rules.colours[s], `no colour for ${s}`);
+});
