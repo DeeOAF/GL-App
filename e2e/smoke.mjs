@@ -18,7 +18,7 @@ async function run(name, viewport, gl) {
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g|net::ERR|Failed to load resource/.test(m.text())) errors.push(`${name}: ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   const shot = async (n) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}-${n}.png`, fullPage: true });
-  const step = async (label, fn) => { try { await fn(); } catch (e) { errors.push(`${name} @ ${label}: ${e.message.split('\n')[0]}`); await shot(`ERR-${label.replace(/\W+/g, '_')}`); } };
+  const step = async (label, fn) => { try { await fn(); } catch (e) { errors.push(`${name} @ ${label}: ${e.message.split('\n').slice(0, 8).join(' | ')}`); await shot(`ERR-${label.replace(/\W+/g, '_')}`); } };
 
   await page.goto(BASE); await page.waitForSelector('#phone');
   await shot('01-login');
@@ -40,14 +40,24 @@ async function run(name, viewport, gl) {
     await page.waitForSelector('.pl.st-done');
   });
   await step('members', async () => { await page.click('a.tab[href="#/members"]'); await page.waitForSelector('.mcard'); await shot('05-members'); await page.click('.mcard-main >> nth=0'); await page.waitForSelector('.member-detail'); await shot('06-member'); await page.keyboard.press('Escape'); });
-  await step('yield', async () => { await page.click('a.tab[href="#/yield"]'); await page.waitForSelector('.big-figure'); await shot('07-yield'); await page.click('.chip-btn:has-text("Pilipili")'); await page.waitForSelector('.ranked, .empty'); if (await page.$('.ranked button')) { await page.click('.ranked button'); await page.waitForSelector('.sheet-panel'); await shot('08-chilli'); await page.keyboard.press('Escape'); } });
+  await step('yield', async () => { await page.click('a.tab[href="#/yield"]'); await page.waitForSelector('.big-figure'); await shot('07-yield'); await page.click('.chip-btn:has-text("Pilipili")'); await page.waitForSelector('.chip-btn[aria-selected="true"]:has-text("Pilipili")'); await page.waitForSelector('.ranked, .empty'); if (await page.$('.ranked button')) { await page.click('.ranked button'); await page.waitForSelector('.sheet-panel'); await shot('08-chilli'); await page.keyboard.press('Escape'); } });
   await step('msaidizi', async () => { await page.click('a.tab[href="#/msaidizi"]'); await page.waitForSelector('.msaidizi'); await shot('09-msaidizi'); });
   await step('trainings', async () => {
-    await page.click('a.tab[href="#/trainings"]'); await page.waitForSelector('.crop-card'); await shot('10-trainings');
+    await page.click('a.tab[href="#/trainings"]'); await page.waitForSelector('.crop-card'); await page.waitForSelector('.guru'); await shot('10-trainings');
     await page.click('.crop-card >> nth=0'); await page.waitForSelector('.guide'); await shot('11-guide');
+    await page.click('.lessons a >> nth=0'); await page.waitForSelector('.lesson-hero svg'); await shot('11b-lesson');
+    await page.goBack(); await page.waitForSelector('.guide');
     await page.click('a:has-text("Fanya mtihani")'); await page.waitForSelector('.test');
     for (const fs of await page.$$('fieldset.q')) await (await fs.$('input')).check();
     await page.click('.test button[type=submit]'); await page.waitForSelector('.result'); await shot('12-test');
+  });
+  await step('season nudge', async () => {
+    await page.evaluate(() => window.__glapp.meta.set('demoSeasonPhase', 'planting'));
+    await page.goto(BASE + '#/home'); await page.waitForSelector('.nudge'); await page.waitForSelector('.tab .nudge-dot'); await shot('12b-nudge-planting');
+    await page.click('.nudge'); await page.waitForSelector('.lesson-hero'); await shot('12c-nudge-lesson');
+    await page.evaluate(() => window.__glapp.meta.set('demoSeasonPhase', 'harvest'));
+    await page.goto(BASE + '#/trainings'); await page.waitForSelector('.nudge'); await shot('12d-nudge-harvest');
+    await page.evaluate(() => window.__glapp.meta.set('demoSeasonPhase', ''));
   });
   await step('report offline', async () => {
     await page.evaluate(() => window.__glapp.setDemoOffline(true));
@@ -99,6 +109,7 @@ const cfg = JSON.parse(fs.readFileSync(new URL('config/app-config.json', root), 
 const { gls } = JSON.parse(fs.readFileSync(new URL(datasetPath(cfg, 'register'), root), 'utf8'));
 const GLS = [gls[0], gls[gls.length - 1]].map(g => ({ phone: g.phone, pin: g.pin, code: g.activationCode }));
 let i = 0;
-for (const [n, v] of Object.entries(VIEWPORTS)) await run(n, v, GLS[i++]);
+const only = process.env.SMOKE_VIEWPORTS?.split(','); // e.g. SMOKE_VIEWPORTS=tablet
+for (const [n, v] of Object.entries(VIEWPORTS)) { const g = GLS[i++]; if (!only || only.includes(n)) await run(n, v, g); }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('smoke ok');

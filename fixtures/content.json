@@ -1,6 +1,6 @@
 {
- "_label": "PLACEHOLDER CONTENT PACKAGE for development. No agronomy here: the learning system will supply approved lessons, stages and tests.",
- "version": "fixture-content-0.1",
+ "_label": "Maize, beans, soyabean, sunflower, chia, groundnuts and chilli are PLACEHOLDER lessons and tests (no agronomy). Potato, managu, kale and cabbage are DRAFT curated trainings from public Kenyan extension sources (status \"draft\", sources on every lesson), pending One Acre Fund agronomy review. Built by scripts/build-content.mjs.",
+ "version": "content-0.2",
  "crops": [
   {
    "id": "maize",
@@ -1741,6 +1741,2468 @@
      }
     ]
    }
+  },
+  {
+   "id": "potato",
+   "name": {
+    "sw": "Viazi",
+    "en": "Irish potato"
+   },
+   "regions": [
+    "Mount Kenya"
+   ],
+   "status": "draft",
+   "art": "potato",
+   "stages": [
+    {
+     "id": "land_prep",
+     "phase": "land_prep",
+     "order": 1,
+     "name": {
+      "sw": "Kutayarisha shamba",
+      "en": "Preparing the field"
+     },
+     "lessons": [
+      {
+       "id": "potato-land_prep-1",
+       "minutes": 4,
+       "scene": "field",
+       "title": {
+        "sw": "Chagua shamba sahihi",
+        "en": "Choose the right field"
+       },
+       "body": {
+        "sw": "Viazi hupenda udongo laini wenye rutuba. Muhimu zaidi ni historia ya shamba: viazi vikipandwa mahali pamoja msimu baada ya msimu, ugonjwa wa mnyauko (bacterial wilt) na wadudu hujaa udongoni.",
+        "en": "Potatoes like loose, fertile soil. The most important thing is the field's history: if potatoes are planted in the same place season after season, bacterial wilt and pests build up in the soil."
+       },
+       "facts": [
+        {
+         "value": "3+",
+         "label": {
+          "sw": "misimu bila viazi kabla ya kurudi",
+          "en": "seasons without potato before returning"
+         }
+        },
+        {
+         "value": "0",
+         "label": {
+          "sw": "nyanya, biringanya, pilipili au managu kabla",
+          "en": "tomato, eggplant, pepper or managu before"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "rotate",
+         "text": {
+          "sw": "Zungusha mazao: angalau misimu 3 ya mazao yasiyo jamii ya viazi (mahindi, maharagwe, kabichi).",
+          "en": "Rotate: at least 3 seasons of crops unrelated to potato (maize, beans, cabbage)."
+         }
+        },
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Uliza historia ya shamba. Epuka shamba lililokuwa na mnyauko.",
+          "en": "Ask about the field's history. Avoid a field that had bacterial wilt."
+         }
+        },
+        {
+         "icon": "shovel",
+         "text": {
+          "sw": "Lima mapema ili udongo uwe laini, kisha changanya mbolea ya samadi iliyooza.",
+          "en": "Dig early so the soil is loose, then mix in well-rotted manure."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Ng'oa viazi vinavyoota vyenyewe shambani.",
+          "en": "Pull out volunteer potato plants."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usipande baada ya nyanya, pilipili, biringanya, tumbaku au managu.",
+          "en": "Do not plant after tomato, pepper, eggplant, tobacco or managu."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "CIP: Potato model learning farm guide (Kenya)",
+         "url": "https://core.ac.uk/download/195714679.pdf"
+        },
+        {
+         "title": "CIP: Manual for local seed potato multipliers",
+         "url": "https://core.ac.uk/download/195714678.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seed",
+     "phase": "planting",
+     "order": 2,
+     "name": {
+      "sw": "Mbegu bora",
+      "en": "Good seed"
+     },
+     "lessons": [
+      {
+       "id": "potato-seed-1",
+       "minutes": 4,
+       "scene": "seed",
+       "title": {
+        "sw": "Mbegu safi, zilizochipua",
+        "en": "Clean, sprouted seed"
+       },
+       "body": {
+        "sw": "Mbegu ndiyo njia kuu ya kueneza magonjwa. Tumia mbegu zilizothibitishwa (certified) zinazokidhi viwango vya KEPHIS, au mbegu safi kutoka kwa mzalishaji anayeaminika. Panda viazi vilivyochipua vizuri.",
+        "en": "Seed is the main way diseases spread. Use certified seed that meets KEPHIS standards, or clean seed from a trusted multiplier. Plant tubers that have sprouted well."
+       },
+       "facts": [
+        {
+         "value": "4+",
+         "label": {
+          "sw": "machipukizi kwa kila kiazi",
+          "en": "sprouts per tuber"
+         }
+        },
+        {
+         "value": "KEPHIS",
+         "label": {
+          "sw": "kiwango cha mbegu zilizothibitishwa",
+          "en": "certified seed standard"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "tick",
+         "text": {
+          "sw": "Nunua mbegu zilizothibitishwa au kutoka kwa mzalishaji aliyefunzwa.",
+          "en": "Buy certified seed or seed from a trained multiplier."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Chagua viazi vyenye machipukizi 4 au zaidi, mafupi na yenye nguvu.",
+          "en": "Choose tubers with 4 or more short, strong sprouts."
+         }
+        },
+        {
+         "icon": "x",
+         "text": {
+          "sw": "Tupa viazi vilivyokunjamana, vilivyooza au vyenye machipukizi marefu sana.",
+          "en": "Reject shrivelled, rotting or over-sprouted tubers."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Weka alama mimea yenye afya shambani ili uchague mbegu yako.",
+          "en": "Peg healthy plants in the field to pick your own seed from."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usitumie viazi vya sokoni au kutoka shamba lenye mnyauko kama mbegu.",
+          "en": "Do not use market potatoes or tubers from a wilt field as seed."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "KALRO: Certified seed potato",
+         "url": "https://navcdp.kalro.org/docs/potatoes/CERTIFIED%20SEED%20POTATO.pdf"
+        },
+        {
+         "title": "CIP: Potato model learning farm guide (Kenya)",
+         "url": "https://core.ac.uk/download/195714679.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "planting",
+     "phase": "planting",
+     "order": 3,
+     "name": {
+      "sw": "Kupanda",
+      "en": "Planting"
+     },
+     "lessons": [
+      {
+       "id": "potato-planting-1",
+       "minutes": 3,
+       "scene": "plant",
+       "title": {
+        "sw": "Nafasi na kina sahihi",
+        "en": "Right spacing and depth"
+       },
+       "body": {
+        "sw": "Panda kwenye mitaro yenye nafasi ya sentimita 75 kati ya mistari na sentimita 30 kati ya viazi. Weka kiazi kina cha sentimita 10 hivi, machipukizi yakielekea juu, kisha funika kwa udongo.",
+        "en": "Plant in furrows 75 cm apart, with 30 cm between tubers. Set each tuber about 10 cm deep with the sprouts facing up, then cover with soil."
+       },
+       "facts": [
+        {
+         "value": "75",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya mistari",
+          "en": "between rows"
+         }
+        },
+        {
+         "value": "30",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya viazi",
+          "en": "between tubers"
+         }
+        },
+        {
+         "value": "10",
+         "unit": "cm",
+         "label": {
+          "sw": "kina",
+          "en": "depth"
+         }
+        }
+       ],
+       "spacing": {
+        "row": 75,
+        "plant": 30
+       },
+       "steps": [
+        {
+         "icon": "ruler",
+         "text": {
+          "sw": "Pima mitaro ya sm 10 hadi 15 kina, sm 75 kati yake.",
+          "en": "Mark furrows 10 to 15 cm deep, 75 cm apart."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Weka kiazi kila sm 30, machipukizi juu.",
+          "en": "Place a tuber every 30 cm, sprouts up."
+         }
+        },
+        {
+         "icon": "shovel",
+         "text": {
+          "sw": "Funika kwa udongo laini bila kuvunja machipukizi.",
+          "en": "Cover with loose soil without breaking the sprouts."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: crop calendar (potato)",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_14.pdf"
+        },
+        {
+         "title": "KALRO: Certified seed potato",
+         "url": "https://navcdp.kalro.org/docs/potatoes/CERTIFIED%20SEED%20POTATO.pdf"
+        },
+        {
+         "title": "KALRO: Ware potato production",
+         "url": "https://navcdp.kalro.org/docs/potatoes/Ware%20Potato%20Production.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "care",
+     "phase": "growing",
+     "order": 4,
+     "name": {
+      "sw": "Kutunza",
+      "en": "Crop care"
+     },
+     "lessons": [
+      {
+       "id": "potato-care-1",
+       "minutes": 3,
+       "scene": "care",
+       "title": {
+        "sw": "Palilia na pandisha udongo",
+        "en": "Weed and earth up"
+       },
+       "body": {
+        "sw": "Mimea inapokua, palilia na pandisha udongo kwenye mistari hadi kuwe na matuta ya karibu sentimita 25. Matuta huzuia viazi kuwa kijani kwa jua na hulinda dhidi ya wadudu.",
+        "en": "As the plants grow, weed and pull soil up along the rows until you have ridges about 25 cm high. Ridges stop tubers turning green in the sun and protect them from pests."
+       },
+       "facts": [
+        {
+         "value": "25",
+         "unit": "cm",
+         "label": {
+          "sw": "urefu wa tuta",
+          "en": "ridge height"
+         }
+        },
+        {
+         "value": "2",
+         "label": {
+          "sw": "palizi: pandisha udongo kwenye ya pili",
+          "en": "weedings: earth up at the second"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "shovel",
+         "text": {
+          "sw": "Palizi ya kwanza mimea ikiota vizuri.",
+          "en": "First weeding once the plants are up."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Palizi ya pili: pandisha udongo kufunika viazi.",
+          "en": "Second weeding: pull up soil to cover the tubers."
+         }
+        },
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Kagua kila wiki dalili za ukungu na mnyauko.",
+          "en": "Check every week for blight and wilt."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Funika viazi vinavyoonekana juu ya udongo.",
+          "en": "Cover any tubers showing above the soil."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usiache viazi wazi kwenye jua: huwa kijani na havifai kuliwa.",
+          "en": "Do not leave tubers exposed: they turn green and are not fit to eat."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "KALRO: Ware potato production",
+         "url": "https://navcdp.kalro.org/docs/potatoes/Ware%20Potato%20Production.pdf"
+        },
+        {
+         "title": "Nation, Seeds of Gold: growing potatoes and curbing their diseases",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/all-about-growing-potatoes-and-curbing-their-diseases-1070032"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pests",
+     "phase": "growing",
+     "order": 5,
+     "name": {
+      "sw": "Magonjwa",
+      "en": "Diseases"
+     },
+     "lessons": [
+      {
+       "id": "potato-pests-1",
+       "minutes": 5,
+       "scene": "pest",
+       "title": {
+        "sw": "Ukungu wa viazi na mnyauko",
+        "en": "Late blight and bacterial wilt"
+       },
+       "body": {
+        "sw": "Magonjwa mawili makubwa. Ukungu (late blight) huenea haraka msimu wa baridi na mvua; aina kama Shangi huathirika zaidi. Mnyauko (bacterial wilt) hauna dawa: mmea hunyauka ukiwa bado kijani. Kuthibitisha, kata shina na uliweke kwenye glasi ya maji: maji meupe kama maziwa yakitoka ndani ya dakika chache, ni mnyauko.",
+        "en": "Two big diseases. Late blight spreads fast in cool, wet seasons; varieties like Shangi are more affected. Bacterial wilt has no cure: the plant wilts while still green. To check, cut a stem and hold it in a glass of water: if milky strands stream out within a few minutes, it is wilt."
+       },
+       "facts": [
+        {
+         "value": "0",
+         "label": {
+          "sw": "dawa za kutibu mnyauko",
+          "en": "pesticides that cure wilt"
+         }
+        },
+        {
+         "value": "5",
+         "unit": "min",
+         "label": {
+          "sw": "kipimo cha glasi ya maji",
+          "en": "glass of water test"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Kagua shamba kila wiki, hasa wakati wa baridi na mvua.",
+          "en": "Scout every week, especially in cool, wet weather."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mmea ukinyauka: fanya kipimo cha glasi ya maji.",
+          "en": "If a plant wilts: do the glass of water test."
+         }
+        },
+        {
+         "icon": "x",
+         "text": {
+          "sw": "Ng'oa mmea wenye mnyauko pamoja na viazi vyake na uutoe shambani.",
+          "en": "Uproot a wilted plant with its tubers and take it out of the field."
+         }
+        },
+        {
+         "icon": "chat",
+         "text": {
+          "sw": "Mwambie TA wako mapema kuhusu ukungu au mnyauko.",
+          "en": "Tell your TA early about blight or wilt."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Panda aina zinazostahimili ukungu zaidi pale zinapopatikana.",
+          "en": "Plant more blight-resistant varieties where available."
+         },
+         {
+          "sw": "Ukitumia dawa: tumia tu iliyosajiliwa na PCPB, fuata lebo, vaa kinga.",
+          "en": "If you use a pesticide: only a PCPB-registered product, follow the label, wear protective gear."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usihamishe udongo au maji kutoka shamba lenye mnyauko kwa viatu au zana.",
+          "en": "Do not carry soil or water from a wilt field on boots or tools."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "Nation, Seeds of Gold: test to spot bacterial wilt in potatoes",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/agronomist-notebook-use-this-test-to-spot-bacterial-wilt-in-potatoes-195322"
+        },
+        {
+         "title": "CGSpace: Late blight and resistance of potato varieties in Kenya",
+         "url": "https://cgspace.cgiar.org/items/023aa0cf-22f5-4d87-9360-bab74bf54339"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: Irish potato production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_25.pdf"
+        },
+        {
+         "title": "CIP: Potato model learning farm guide (Kenya)",
+         "url": "https://core.ac.uk/download/195714679.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "harvest",
+     "phase": "harvest",
+     "order": 6,
+     "name": {
+      "sw": "Kuvuna na kuhifadhi",
+      "en": "Harvest and storage"
+     },
+     "lessons": [
+      {
+       "id": "potato-harvest-1",
+       "minutes": 4,
+       "scene": "store",
+       "title": {
+        "sw": "Vuna kwa uangalifu, hifadhi gizani",
+        "en": "Harvest with care, store in the dark"
+       },
+       "body": {
+        "sw": "Kata majani karibu na ardhi wiki mbili hivi kabla ya kuvuna (wiki moja wakati wa joto) ili ngozi ya viazi ikomae. Vuna bila kukata viazi. Hifadhi mahali penye baridi, giza na hewa ya kutosha: mwanga huvifanya kuwa kijani. Viazi vya mbegu ndivyo pekee huhifadhiwa kwenye mwanga hafifu (diffused light store).",
+        "en": "Cut the leaves close to the ground about two weeks before harvest (one week in warm weather) so the skins set. Dig without cutting the tubers. Store ware potatoes cool, dark and well aired: light turns them green. Only seed potatoes go in a diffused light store."
+       },
+       "facts": [
+        {
+         "value": "2",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "kata majani kabla ya kuvuna",
+          "en": "cut leaves before harvest"
+         }
+        },
+        {
+         "value": "0",
+         "label": {
+          "sw": "mwanga kwa viazi vya kula",
+          "en": "light for eating potatoes"
+         }
+        }
+       ],
+       "timeline": {
+        "total": 16,
+        "unit": {
+         "sw": "wiki",
+         "en": "weeks"
+        },
+        "marks": [
+         {
+          "at": 0,
+          "label": {
+           "sw": "Kupanda",
+           "en": "Plant"
+          }
+         },
+         {
+          "at": 3,
+          "label": {
+           "sw": "Palizi 1",
+           "en": "Weed 1"
+          }
+         },
+         {
+          "at": 6,
+          "label": {
+           "sw": "Pandisha udongo",
+           "en": "Earth up"
+          }
+         },
+         {
+          "at": 14,
+          "label": {
+           "sw": "Kata majani",
+           "en": "Cut leaves"
+          }
+         },
+         {
+          "at": 16,
+          "label": {
+           "sw": "Vuna",
+           "en": "Harvest"
+          },
+          "harvest": true
+         }
+        ]
+       },
+       "steps": [
+        {
+         "icon": "cut",
+         "text": {
+          "sw": "Kata majani karibu na ardhi wiki 2 kabla.",
+          "en": "Cut the leaves at ground level 2 weeks before."
+         }
+        },
+        {
+         "icon": "basket",
+         "text": {
+          "sw": "Vuna siku kavu; panga viazi vilivyokatwa au vilivyooza pembeni.",
+          "en": "Dig on a dry day; sort out cut or rotting tubers."
+         }
+        },
+        {
+         "icon": "store",
+         "text": {
+          "sw": "Hifadhi gizani, baridi, na hewa ya kutosha.",
+          "en": "Store dark, cool and well aired."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Tumia magunia safi.",
+          "en": "Use clean bags."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usiuze wala kula viazi vya kijani.",
+          "en": "Do not sell or eat green potatoes."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "CIP: Manual for local seed potato multipliers",
+         "url": "https://core.ac.uk/download/195714678.pdf"
+        },
+        {
+         "title": "Nation, Seeds of Gold: light and stored Irish potatoes",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/why-excess-or-little-light-is-bad-for-stored-irish-potatoes-462926"
+        },
+        {
+         "title": "CIP: Diffused light stores for seed potato",
+         "url": "https://ilcym.cipotato.org/publications/diffused-light-stores-locally-adapted-solution-for-seed-potato-storage/"
+        },
+        {
+         "title": "KALRO: Simple seed potato storage structure",
+         "url": "https://navcdp.kalro.org/docs/potatoes/SIMPLE%20SEED%20POTATO%20STORAGE%20STUCTURE.pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "id": "potato-test-1",
+    "questions": [
+     {
+      "id": "potato-q1",
+      "topic": "land_prep",
+      "text": {
+       "sw": "Ni misimu mingapi angalau bila viazi kabla ya kupanda viazi tena shamba hilo?",
+       "en": "At least how many seasons without potato before planting potato again in a field?"
+      },
+      "options": [
+       {
+        "sw": "Msimu 1",
+        "en": "1 season"
+       },
+       {
+        "sw": "Misimu 3",
+        "en": "3 seasons"
+       },
+       {
+        "sw": "Hakuna haja ya kusubiri",
+        "en": "No need to wait"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Mzunguko wa misimu 3+ hupunguza mnyauko na wadudu udongoni.",
+       "en": "A 3+ season rotation reduces wilt and pests in the soil."
+      }
+     },
+     {
+      "id": "potato-q2",
+      "topic": "land_prep",
+      "text": {
+       "sw": "Ni zao gani SI zuri kupanda kabla ya viazi?",
+       "en": "Which crop is NOT good to plant before potato?"
+      },
+      "options": [
+       {
+        "sw": "Mahindi",
+        "en": "Maize"
+       },
+       {
+        "sw": "Maharagwe",
+        "en": "Beans"
+       },
+       {
+        "sw": "Nyanya",
+        "en": "Tomato"
+       }
+      ],
+      "answer": 2,
+      "explain": {
+       "sw": "Nyanya ni jamii moja na viazi na hubeba mnyauko.",
+       "en": "Tomato is in the potato family and carries wilt."
+      }
+     },
+     {
+      "id": "potato-q3",
+      "topic": "seed",
+      "text": {
+       "sw": "Kiazi kizuri cha mbegu kina machipukizi mangapi?",
+       "en": "A good seed tuber has how many sprouts?"
+      },
+      "options": [
+       {
+        "sw": "Hakuna",
+        "en": "None"
+       },
+       {
+        "sw": "4 au zaidi, mafupi na yenye nguvu",
+        "en": "4 or more, short and strong"
+       },
+       {
+        "sw": "Marefu sana",
+        "en": "Very long ones"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Viazi vilivyochipua vizuri huota haraka na sawasawa.",
+       "en": "Well sprouted tubers come up fast and evenly."
+      }
+     },
+     {
+      "id": "potato-q4",
+      "topic": "planting",
+      "text": {
+       "sw": "Nafasi ipi inapendekezwa?",
+       "en": "Which spacing is recommended?"
+      },
+      "options": [
+       {
+        "sw": "sm 75 × 30",
+        "en": "75 × 30 cm"
+       },
+       {
+        "sw": "sm 30 × 10",
+        "en": "30 × 10 cm"
+       },
+       {
+        "sw": "sm 150 × 100",
+        "en": "150 × 100 cm"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "sm 75 kati ya mistari, sm 30 kati ya viazi.",
+       "en": "75 cm between rows, 30 cm between tubers."
+      }
+     },
+     {
+      "id": "potato-q5",
+      "topic": "pests",
+      "text": {
+       "sw": "Shina lililokatwa likitoa maji meupe kama maziwa kwenye glasi ya maji, ni nini?",
+       "en": "A cut stem streams milky liquid in a glass of water. What is it?"
+      },
+      "options": [
+       {
+        "sw": "Ukame",
+        "en": "Drought"
+       },
+       {
+        "sw": "Mnyauko (bacterial wilt)",
+        "en": "Bacterial wilt"
+       },
+       {
+        "sw": "Upungufu wa mbolea",
+        "en": "Lack of fertilizer"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Ng'oa mmea na viazi vyake na umwambie TA.",
+       "en": "Uproot the plant and its tubers and tell your TA."
+      }
+     },
+     {
+      "id": "potato-q6",
+      "topic": "harvest",
+      "text": {
+       "sw": "Viazi vya kula vihifadhiwe vipi?",
+       "en": "How should eating potatoes be stored?"
+      },
+      "options": [
+       {
+        "sw": "Juani ili vikauke",
+        "en": "In the sun to dry"
+       },
+       {
+        "sw": "Gizani, baridi, hewa ya kutosha",
+        "en": "Dark, cool, well aired"
+       },
+       {
+        "sw": "Kwenye mfuko wa plastiki uliofungwa juani",
+        "en": "In a closed plastic bag in the sun"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Mwanga huvifanya viazi kuwa kijani na visivyofaa kuliwa.",
+       "en": "Light turns potatoes green and unfit to eat."
+      }
+     }
+    ]
+   },
+   "curatedOn": "2026-12-16"
+  },
+  {
+   "id": "nightshade",
+   "name": {
+    "sw": "Managu",
+    "en": "Managu (African nightshade)"
+   },
+   "regions": [
+    "Mount Kenya",
+    "Coast"
+   ],
+   "status": "draft",
+   "art": "nightshade",
+   "stages": [
+    {
+     "id": "nursery",
+     "phase": "planting",
+     "order": 1,
+     "name": {
+      "sw": "Kitalu",
+      "en": "Nursery"
+     },
+     "lessons": [
+      {
+       "id": "nightshade-nursery-1",
+       "minutes": 3,
+       "scene": "nursery",
+       "title": {
+        "sw": "Anzisha kitalu",
+        "en": "Start a nursery"
+       },
+       "body": {
+        "sw": "Managu hupandwa kwa mbegu. Lainisha udongo wa kitalu na uongeze samadi iliyooza. Managu ni jamii ya viazi na nyanya, kwa hiyo usiweke kitalu mahali palipokuwa na mazao hayo miaka 3 iliyopita.",
+        "en": "Managu grows from seed. Loosen the nursery soil and add well-rotted manure. Managu is in the same family as potato and tomato, so do not put the nursery where those crops grew in the last 3 years."
+       },
+       "facts": [
+        {
+         "value": "6",
+         "label": {
+          "sw": "majani halisi kabla ya kupandikiza",
+          "en": "true leaves before transplanting"
+         }
+        },
+        {
+         "value": "10–15",
+         "unit": "cm",
+         "label": {
+          "sw": "urefu wa mche",
+          "en": "seedling height"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "manure",
+         "text": {
+          "sw": "Changanya samadi iliyooza kwenye kitalu.",
+          "en": "Mix well-rotted manure into the bed."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Panda mbegu kwenye mistari midogo, funika kidogo.",
+          "en": "Sow in shallow drills, cover lightly."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia kidogo kila siku asubuhi au jioni.",
+          "en": "Water lightly every morning or evening."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Tumia mbegu kutoka kwa wauzaji wanaoaminika.",
+          "en": "Use seed from a trusted supplier."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usiweke kitalu mahali palipokuwa na viazi, nyanya au pilipili.",
+          "en": "Do not put the nursery where potato, tomato or pepper grew."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "Infonet-Biovision: African nightshade",
+         "url": "https://infonet-biovision.org/indigenous-plants/african-nightshade-revised"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: African nightshade",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_19.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transplanting",
+     "phase": "planting",
+     "order": 2,
+     "name": {
+      "sw": "Kupandikiza",
+      "en": "Transplanting"
+     },
+     "lessons": [
+      {
+       "id": "nightshade-transplanting-1",
+       "minutes": 3,
+       "scene": "plant",
+       "title": {
+        "sw": "Pandikiza kwa nafasi sahihi",
+        "en": "Transplant at the right spacing"
+       },
+       "body": {
+        "sw": "Pandikiza mche ukiwa na urefu wa sm 10 hadi 15 na majani halisi 6. Weka samadi wiki 1 hadi 2 kabla. Nafasi ya kawaida ni sm 40 kati ya mistari na sm 20 kati ya mimea. Ukipanga kung'oa mmea mzima mapema, unaweza kupanda karibu zaidi.",
+        "en": "Transplant when seedlings are 10 to 15 cm tall with 6 true leaves. Apply manure 1 to 2 weeks before. A standard spacing is 40 cm between rows and 20 cm between plants. If you will uproot whole plants early, you can plant closer."
+       },
+       "facts": [
+        {
+         "value": "40",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya mistari",
+          "en": "between rows"
+         }
+        },
+        {
+         "value": "20",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya mimea",
+          "en": "between plants"
+         }
+        }
+       ],
+       "spacing": {
+        "row": 40,
+        "plant": 20
+       },
+       "steps": [
+        {
+         "icon": "manure",
+         "text": {
+          "sw": "Weka samadi wiki 1–2 kabla ya kupandikiza.",
+          "en": "Add manure 1–2 weeks before transplanting."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Pandikiza asubuhi, jioni au siku ya mawingu.",
+          "en": "Transplant in the morning, evening or on a cloudy day."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia mara baada ya kupandikiza.",
+          "en": "Water straight after transplanting."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "Infonet-Biovision: African nightshade",
+         "url": "https://infonet-biovision.org/indigenous-plants/african-nightshade-revised"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: African nightshade",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_19.pdf"
+        },
+        {
+         "title": "WorldVeg: Grow African nightshade",
+         "url": "https://avrdc.org/download/v4pp/training-farmers/1-6-other-gap/1-6-1-production-guides/Grow_African_nightshade.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "care",
+     "phase": "growing",
+     "order": 3,
+     "name": {
+      "sw": "Kutunza",
+      "en": "Crop care"
+     },
+     "lessons": [
+      {
+       "id": "nightshade-care-1",
+       "minutes": 3,
+       "scene": "care",
+       "title": {
+        "sw": "Kata ncha, mimea itoe matawi",
+        "en": "Pinch the tips for more branches"
+       },
+       "body": {
+        "sw": "Kata ncha ya shina kuu na ya matawi sm 5 hadi 10 kutoka juu ili mmea utoe matawi mengi ya majani. Ondoa maua ikiwa unataka majani. Ongeza mbolea ya nitrojeni kila wiki mbili au baada ya kila mavuno ya pili, lakini usizidishe: nitrojeni nyingi huleta magonjwa.",
+        "en": "Cut the tips of the main stem and branches 5 to 10 cm from the top so the plant makes more leafy side shoots. Remove flowers if you want leaves. Top-dress with nitrogen every two weeks or after every second harvest, but do not overdo it: too much nitrogen invites disease."
+       },
+       "facts": [
+        {
+         "value": "5–10",
+         "unit": "cm",
+         "label": {
+          "sw": "kata kutoka ncha",
+          "en": "cut from the tip"
+         }
+        },
+        {
+         "value": "2",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "mbolea ya juu",
+          "en": "top-dressing interval"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "cut",
+         "text": {
+          "sw": "Kata ncha ili kupata matawi.",
+          "en": "Pinch tips to get side shoots."
+         }
+        },
+        {
+         "icon": "shovel",
+         "text": {
+          "sw": "Palilia mapema; magugu hushindana na managu.",
+          "en": "Weed early; weeds compete with managu."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia mara kwa mara wakati wa kiangazi.",
+          "en": "Water regularly in dry spells."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "WorldVeg fact sheet: African nightshade",
+         "url": "https://worldveg.tind.io/record/66482/files/f0241.pdf"
+        },
+        {
+         "title": "The Standard: How to grow healthy managu",
+         "url": "https://www.standardmedia.co.ke/amp/smart-harvest/article/2001289768/how-to-grow-healthy-managu-leaf-by-leaf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "harvest",
+     "phase": "harvest",
+     "order": 4,
+     "name": {
+      "sw": "Kuvuna",
+      "en": "Harvesting"
+     },
+     "lessons": [
+      {
+       "id": "nightshade-harvest-1",
+       "minutes": 3,
+       "scene": "harvest",
+       "title": {
+        "sw": "Vuna kila wiki",
+        "en": "Harvest every week"
+       },
+       "body": {
+        "sw": "Mavuno ya kwanza ni wiki 5 hivi baada ya kupandikiza. Vuna machipukizi laini mara 1 hadi 3 kwa wiki, ukiacha angalau sm 10 ya shina ili lichipue tena. Majani ya ziada yanaweza kukaushwa kivulini juu ya majani ya migomba.",
+        "en": "The first harvest is about 5 weeks after transplanting. Pick tender shoots 1 to 3 times a week, leaving at least 10 cm of stem so it regrows. Extra leaves can be dried on banana leaves."
+       },
+       "facts": [
+        {
+         "value": "5",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "hadi mavuno ya kwanza",
+          "en": "to first harvest"
+         }
+        },
+        {
+         "value": "10",
+         "unit": "cm",
+         "label": {
+          "sw": "acha shina",
+          "en": "stem to leave"
+         }
+        }
+       ],
+       "timeline": {
+        "total": 12,
+        "unit": {
+         "sw": "wiki",
+         "en": "weeks"
+        },
+        "marks": [
+         {
+          "at": 0,
+          "label": {
+           "sw": "Pandikiza",
+           "en": "Transplant"
+          }
+         },
+         {
+          "at": 2,
+          "label": {
+           "sw": "Kata ncha",
+           "en": "Pinch"
+          }
+         },
+         {
+          "at": 5,
+          "label": {
+           "sw": "Mavuno 1",
+           "en": "Harvest 1"
+          },
+          "harvest": true
+         },
+         {
+          "at": 12,
+          "label": {
+           "sw": "Vuna kila wiki",
+           "en": "Keep picking"
+          },
+          "harvest": true
+         }
+        ]
+       },
+       "steps": [
+        {
+         "icon": "cut",
+         "text": {
+          "sw": "Vuna machipukizi laini, acha sm 10 ya shina.",
+          "en": "Pick tender shoots, leave 10 cm of stem."
+         }
+        },
+        {
+         "icon": "basket",
+         "text": {
+          "sw": "Vuna asubuhi wakati ni baridi.",
+          "en": "Harvest in the cool morning."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Kausha majani ya ziada juu ya majani ya migomba.",
+          "en": "Dry extra leaves on banana leaves."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "ECHO: African nightshade",
+         "url": "https://www.echocommunity.org/en/resources/7e240e9f-5c62-446b-ae0b-46364943d772.pdf"
+        },
+        {
+         "title": "Infonet-Biovision: African nightshade",
+         "url": "https://infonet-biovision.org/indigenous-plants/african-nightshade-revised"
+        },
+        {
+         "title": "The Standard: How to grow healthy managu",
+         "url": "https://www.standardmedia.co.ke/amp/smart-harvest/article/2001289768/how-to-grow-healthy-managu-leaf-by-leaf"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "id": "nightshade-test-1",
+    "questions": [
+     {
+      "id": "nightshade-q1",
+      "topic": "nursery",
+      "text": {
+       "sw": "Kwa nini usiweke kitalu cha managu mahali palipokuwa na viazi au nyanya?",
+       "en": "Why not put a managu nursery where potato or tomato grew?"
+      },
+      "options": [
+       {
+        "sw": "Ni jamii moja: hushiriki magonjwa",
+        "en": "Same family: they share diseases"
+       },
+       {
+        "sw": "Udongo ni mgumu",
+        "en": "The soil is hard"
+       },
+       {
+        "sw": "Hakuna sababu",
+        "en": "No reason"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Managu, viazi na nyanya hushiriki magonjwa kama mnyauko.",
+       "en": "Managu, potato and tomato share diseases such as wilt."
+      }
+     },
+     {
+      "id": "nightshade-q2",
+      "topic": "transplanting",
+      "text": {
+       "sw": "Mche wa managu uko tayari kupandikizwa lini?",
+       "en": "When is a managu seedling ready to transplant?"
+      },
+      "options": [
+       {
+        "sw": "Siku 3 baada ya kuota",
+        "en": "3 days after germination"
+       },
+       {
+        "sw": "sm 10–15, majani halisi 6",
+        "en": "10–15 cm, 6 true leaves"
+       },
+       {
+        "sw": "Ukishatoa maua",
+        "en": "Once it flowers"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Mche wenye nguvu hustahimili kupandikizwa.",
+       "en": "A strong seedling survives transplanting."
+      }
+     },
+     {
+      "id": "nightshade-q3",
+      "topic": "transplanting",
+      "text": {
+       "sw": "Nafasi ya kawaida ya managu ni ipi?",
+       "en": "What is a standard managu spacing?"
+      },
+      "options": [
+       {
+        "sw": "sm 40 × 20",
+        "en": "40 × 20 cm"
+       },
+       {
+        "sw": "sm 75 × 30",
+        "en": "75 × 30 cm"
+       },
+       {
+        "sw": "sm 5 × 5",
+        "en": "5 × 5 cm"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "sm 40 kati ya mistari, sm 20 kati ya mimea.",
+       "en": "40 cm between rows, 20 cm between plants."
+      }
+     },
+     {
+      "id": "nightshade-q4",
+      "topic": "care",
+      "text": {
+       "sw": "Kukata ncha ya managu husaidia nini?",
+       "en": "What does pinching managu tips do?"
+      },
+      "options": [
+       {
+        "sw": "Huua mmea",
+        "en": "Kills the plant"
+       },
+       {
+        "sw": "Huleta matawi mengi ya majani",
+        "en": "Gives more leafy side shoots"
+       },
+       {
+        "sw": "Huongeza maua",
+        "en": "Makes more flowers"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Matawi mengi = majani mengi ya kuvuna.",
+       "en": "More shoots = more leaves to harvest."
+      }
+     },
+     {
+      "id": "nightshade-q5",
+      "topic": "care",
+      "text": {
+       "sw": "Nitrojeni nyingi mno husababisha nini?",
+       "en": "What does too much nitrogen cause?"
+      },
+      "options": [
+       {
+        "sw": "Mimea hushambuliwa zaidi na magonjwa",
+        "en": "Plants get more disease"
+       },
+       {
+        "sw": "Hakuna kitu",
+        "en": "Nothing"
+       },
+       {
+        "sw": "Mavuno huisha",
+        "en": "Harvest stops"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Weka mbolea ya juu kwa kiasi.",
+       "en": "Top-dress in moderation."
+      }
+     },
+     {
+      "id": "nightshade-q6",
+      "topic": "harvest",
+      "text": {
+       "sw": "Ukivuna, acha shina la urefu gani?",
+       "en": "When harvesting, how much stem do you leave?"
+      },
+      "options": [
+       {
+        "sw": "Hakuna",
+        "en": "None"
+       },
+       {
+        "sw": "Angalau sm 10",
+        "en": "At least 10 cm"
+       },
+       {
+        "sw": "Ng'oa mmea wote kila mara",
+        "en": "Uproot every time"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Shina lililobaki huchipua tena kwa mavuno yajayo.",
+       "en": "The stem left behind regrows for the next harvest."
+      }
+     }
+    ]
+   },
+   "curatedOn": "2026-12-16"
+  },
+  {
+   "id": "kale",
+   "name": {
+    "sw": "Sukuma wiki",
+    "en": "Kale (sukuma wiki)"
+   },
+   "regions": [
+    "Mount Kenya",
+    "Coast"
+   ],
+   "status": "draft",
+   "art": "kale",
+   "stages": [
+    {
+     "id": "nursery",
+     "phase": "planting",
+     "order": 1,
+     "name": {
+      "sw": "Kitalu",
+      "en": "Nursery"
+     },
+     "lessons": [
+      {
+       "id": "kale-nursery-1",
+       "minutes": 3,
+       "scene": "nursery",
+       "title": {
+        "sw": "Kitalu chenye afya",
+        "en": "A healthy nursery"
+       },
+       "body": {
+        "sw": "Tengeneza kitalu cha upana wa mita 1. Chora mistari ya kina cha sm 2, nafasi ya sm 10 hadi 15. Weka kitalu mbali na shamba la sukuma la zamani ili nondo (diamondback moth) wasihamie miche.",
+        "en": "Make a nursery bed 1 m wide. Draw drills 2 cm deep and 10 to 15 cm apart. Keep the nursery away from old kale fields so diamondback moth does not move onto the seedlings."
+       },
+       "facts": [
+        {
+         "value": "1",
+         "unit": "m",
+         "label": {
+          "sw": "upana wa kitalu",
+          "en": "bed width"
+         }
+        },
+        {
+         "value": "2",
+         "unit": "cm",
+         "label": {
+          "sw": "kina cha mstari",
+          "en": "drill depth"
+         }
+        },
+        {
+         "value": "4–6",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "hadi kupandikiza",
+          "en": "to transplant"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "ruler",
+         "text": {
+          "sw": "Mistari ya sm 2 kina, sm 10–15 kati yake.",
+          "en": "Drills 2 cm deep, 10–15 cm apart."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia kwa kiasi. Maji mengi huozesha miche (damping-off).",
+          "en": "Water moderately. Too much water rots seedlings (damping-off)."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Punguza maji wiki 1–2 kabla ya kupandikiza ili miche ikomae.",
+          "en": "Cut back water 1–2 weeks before transplanting to harden seedlings."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: Kale production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_11.pdf"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: Cabbage production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_06.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transplanting",
+     "phase": "planting",
+     "order": 2,
+     "name": {
+      "sw": "Kupandikiza",
+      "en": "Transplanting"
+     },
+     "lessons": [
+      {
+       "id": "kale-transplanting-1",
+       "minutes": 3,
+       "scene": "plant",
+       "title": {
+        "sw": "Pandikiza miche safi tu",
+        "en": "Transplant only clean seedlings"
+       },
+       "body": {
+        "sw": "Miche iko tayari baada ya wiki 4 hadi 6, ikiwa na majani 3 hadi 4. Pandikiza kwa nafasi ya sm 60 kati ya mistari na sm 40 hadi 60 kati ya mimea, kulingana na aina. Chagua miche isiyo na mayai, viwavi wala vifukofuko vya wadudu.",
+        "en": "Seedlings are ready after 4 to 6 weeks, with 3 to 4 leaves. Transplant at 60 cm between rows and 40 to 60 cm between plants, depending on the variety. Choose seedlings free of pest eggs, caterpillars and pupae."
+       },
+       "facts": [
+        {
+         "value": "60",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya mistari",
+          "en": "between rows"
+         }
+        },
+        {
+         "value": "40–60",
+         "unit": "cm",
+         "label": {
+          "sw": "kati ya mimea",
+          "en": "between plants"
+         }
+        }
+       ],
+       "spacing": {
+        "row": 60,
+        "plant": 45
+       },
+       "steps": [
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Kagua kila mche: hakuna mayai wala viwavi.",
+          "en": "Check every seedling: no eggs or caterpillars."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Pandikiza asubuhi, jioni au siku ya mawingu.",
+          "en": "Transplant early morning, evening or on a cloudy day."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia mara baada ya kupandikiza.",
+          "en": "Water straight after transplanting."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: Kale production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_11.pdf"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: Kale seedlings and pests",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_24.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pests",
+     "phase": "growing",
+     "order": 3,
+     "name": {
+      "sw": "Wadudu",
+      "en": "Pests"
+     },
+     "lessons": [
+      {
+       "id": "kale-pests-1",
+       "minutes": 4,
+       "scene": "pest",
+       "title": {
+        "sw": "Nondo na vidukari",
+        "en": "Diamondback moth and aphids"
+       },
+       "body": {
+        "sw": "Nondo (diamondback moth) na vidukari (aphids) ndio wadudu wakuu wa sukuma. Nondo huongezeka haraka wakati wa joto. Kupanda sukuma pamoja na nyanya, dania (coriander) au mgagani (cleome) hupunguza mayai ya nondo. Mabua yaliyochubuliwa wakati wa kuvuna huvutia vidukari.",
+        "en": "Diamondback moth and aphids are the main kale pests. The moth multiplies fast in warm weather. Growing kale with tomato, coriander or cleome (saget) reduces moth eggs. Stems bruised during harvest attract aphids."
+       },
+       "facts": [
+        {
+         "value": "3",
+         "label": {
+          "sw": "mimea rafiki: nyanya, dania, mgagani",
+          "en": "companions: tomato, coriander, cleome"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Kagua upande wa chini wa majani kila wiki.",
+          "en": "Check under the leaves every week."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Changanya mistari ya dania au mgagani shambani.",
+          "en": "Mix in rows of coriander or cleome."
+         }
+        },
+        {
+         "icon": "x",
+         "text": {
+          "sw": "Ondoa na uharibu mabaki ya mazao baada ya kuvuna.",
+          "en": "Remove and destroy crop leftovers after harvest."
+         }
+        },
+        {
+         "icon": "chat",
+         "text": {
+          "sw": "Wadudu wakizidi, muulize TA wako.",
+          "en": "If pests get out of hand, ask your TA."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Ukitumia dawa: tumia tu iliyosajiliwa na PCPB, fuata lebo, vaa kinga.",
+          "en": "If you use a pesticide: only a PCPB-registered product, follow the label, wear protective gear."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usinyunyizie dawa ile ile kila mara: wadudu huzoea.",
+          "en": "Do not spray the same product every time: pests become resistant."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "icipe thesis: companion crops against diamondback moth",
+         "url": "https://thehive.icipe.org/all-theses/239"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: Kale seedlings and pests",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_24.pdf"
+        },
+        {
+         "title": "KNA: Sukuma wiki farming",
+         "url": "https://www.kenyanews.go.ke/sukuma-wiki-farming/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "harvest",
+     "phase": "harvest",
+     "order": 4,
+     "name": {
+      "sw": "Kuvuna",
+      "en": "Harvesting"
+     },
+     "lessons": [
+      {
+       "id": "kale-harvest-1",
+       "minutes": 3,
+       "scene": "harvest",
+       "title": {
+        "sw": "Vuna majani ya chini, linda ncha",
+        "en": "Pick the lower leaves, protect the tip"
+       },
+       "body": {
+        "sw": "Mavuno ya kwanza ni wiki 4 hivi baada ya kupandikiza (siku 45 kwa aina nyingine). Vuna majani ya nje au ya chini yakiwa sm 20 hadi 25. Usiguse ncha inayokua. Acha kipande cha bua cha sm 2 kianguke chenyewe: kubandua bua huchubua shina na kuleta vidukari.",
+        "en": "The first harvest is about 4 weeks after transplanting (45 days for some varieties). Pick the outer or lower leaves at 20 to 25 cm long. Do not damage the growing tip. Leave a 2 cm piece of leaf stalk to drop on its own: tearing it off bruises the stem and invites aphids."
+       },
+       "facts": [
+        {
+         "value": "4",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "hadi mavuno ya kwanza",
+          "en": "to first harvest"
+         }
+        },
+        {
+         "value": "20–25",
+         "unit": "cm",
+         "label": {
+          "sw": "urefu wa jani",
+          "en": "leaf length"
+         }
+        },
+        {
+         "value": "2",
+         "unit": "cm",
+         "label": {
+          "sw": "acha bua",
+          "en": "stalk to leave"
+         }
+        }
+       ],
+       "timeline": {
+        "total": 12,
+        "unit": {
+         "sw": "wiki",
+         "en": "weeks"
+        },
+        "marks": [
+         {
+          "at": 0,
+          "label": {
+           "sw": "Pandikiza",
+           "en": "Transplant"
+          }
+         },
+         {
+          "at": 2,
+          "label": {
+           "sw": "Palizi",
+           "en": "Weed"
+          }
+         },
+         {
+          "at": 4,
+          "label": {
+           "sw": "Mavuno 1",
+           "en": "Harvest 1"
+          },
+          "harvest": true
+         },
+         {
+          "at": 12,
+          "label": {
+           "sw": "Vuna kila wiki",
+           "en": "Keep picking"
+          },
+          "harvest": true
+         }
+        ]
+       },
+       "steps": [
+        {
+         "icon": "cut",
+         "text": {
+          "sw": "Kata jani, acha sm 2 ya bua.",
+          "en": "Cut the leaf, leave 2 cm of stalk."
+         }
+        },
+        {
+         "icon": "sprout",
+         "text": {
+          "sw": "Usiguse ncha inayokua.",
+          "en": "Never touch the growing tip."
+         }
+        },
+        {
+         "icon": "basket",
+         "text": {
+          "sw": "Usivune mapema mno wala kuchelewa: majani huzeeka.",
+          "en": "Not too early, not too late: leaves get old."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "Nation, Seeds of Gold: the best way to harvest sukuma wiki",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/agronomist-notebook-here-s-the-best-way-to-harvest-sukuma-wiki-278096"
+        },
+        {
+         "title": "KNA: Sukuma wiki farming",
+         "url": "https://www.kenyanews.go.ke/sukuma-wiki-farming/"
+        },
+        {
+         "title": "PlantVillage: Kale",
+         "url": "https://plantvillage.psu.edu/topics/kale/infos"
+        },
+        {
+         "title": "MoALF/JICA SHEP PLUS: Kale production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_11.pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "id": "kale-test-1",
+    "questions": [
+     {
+      "id": "kale-q1",
+      "topic": "nursery",
+      "text": {
+       "sw": "Maji mengi kwenye kitalu husababisha nini?",
+       "en": "What does too much water in the nursery cause?"
+      },
+      "options": [
+       {
+        "sw": "Miche kuoza (damping-off)",
+        "en": "Seedlings rot (damping-off)"
+       },
+       {
+        "sw": "Miche hukua haraka",
+        "en": "Faster growth"
+       },
+       {
+        "sw": "Hakuna",
+        "en": "Nothing"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Mwagilia kwa kiasi.",
+       "en": "Water moderately."
+      }
+     },
+     {
+      "id": "kale-q2",
+      "topic": "nursery",
+      "text": {
+       "sw": "Kwa nini upunguze maji wiki 1–2 kabla ya kupandikiza?",
+       "en": "Why cut back water 1–2 weeks before transplanting?"
+      },
+      "options": [
+       {
+        "sw": "Kuokoa maji",
+        "en": "To save water"
+       },
+       {
+        "sw": "Kukomaza miche (hardening)",
+        "en": "To harden the seedlings"
+       },
+       {
+        "sw": "Kuua magugu",
+        "en": "To kill weeds"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Miche iliyokomaa hustahimili shamba.",
+       "en": "Hardened seedlings cope better in the field."
+      }
+     },
+     {
+      "id": "kale-q3",
+      "topic": "transplanting",
+      "text": {
+       "sw": "Nafasi ya sukuma kati ya mistari ni?",
+       "en": "Kale spacing between rows is?"
+      },
+      "options": [
+       {
+        "sw": "sm 20",
+        "en": "20 cm"
+       },
+       {
+        "sw": "sm 60",
+        "en": "60 cm"
+       },
+       {
+        "sw": "sm 150",
+        "en": "150 cm"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "sm 60 kati ya mistari, sm 40–60 kati ya mimea.",
+       "en": "60 cm between rows, 40–60 cm between plants."
+      }
+     },
+     {
+      "id": "kale-q4",
+      "topic": "pests",
+      "text": {
+       "sw": "Mmea upi rafiki hupunguza mayai ya nondo?",
+       "en": "Which companion plant reduces moth eggs?"
+      },
+      "options": [
+       {
+        "sw": "Dania (coriander)",
+        "en": "Coriander"
+       },
+       {
+        "sw": "Viazi",
+        "en": "Potato"
+       },
+       {
+        "sw": "Hakuna",
+        "en": "None"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Nyanya, dania na mgagani hupunguza mayai ya nondo.",
+       "en": "Tomato, coriander and cleome reduce moth eggs."
+      }
+     },
+     {
+      "id": "kale-q5",
+      "topic": "harvest",
+      "text": {
+       "sw": "Ukivuna sukuma, unavuna majani yapi?",
+       "en": "Which kale leaves do you pick?"
+      },
+      "options": [
+       {
+        "sw": "Ncha inayokua",
+        "en": "The growing tip"
+       },
+       {
+        "sw": "Majani ya nje au ya chini",
+        "en": "The outer or lower leaves"
+       },
+       {
+        "sw": "Yote kwa pamoja",
+        "en": "All at once"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Linda ncha ili mmea uendelee kutoa majani.",
+       "en": "Protect the tip so the plant keeps producing."
+      }
+     },
+     {
+      "id": "kale-q6",
+      "topic": "harvest",
+      "text": {
+       "sw": "Kwa nini uache bua la sm 2 kwenye shina?",
+       "en": "Why leave a 2 cm stalk on the stem?"
+      },
+      "options": [
+       {
+        "sw": "Huzuia kuchubua shina na vidukari",
+        "en": "Avoids bruising and aphids"
+       },
+       {
+        "sw": "Ni nzuri kwa sura",
+        "en": "It looks nice"
+       },
+       {
+        "sw": "Huongeza uzito",
+        "en": "Adds weight"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Bua huanguka lenyewe bila kuumiza shina.",
+       "en": "The stalk drops on its own without hurting the stem."
+      }
+     }
+    ]
+   },
+   "curatedOn": "2026-12-16"
+  },
+  {
+   "id": "cabbage",
+   "name": {
+    "sw": "Kabichi",
+    "en": "Cabbage"
+   },
+   "regions": [
+    "Mount Kenya",
+    "Coast"
+   ],
+   "status": "draft",
+   "art": "cabbage",
+   "stages": [
+    {
+     "id": "nursery",
+     "phase": "planting",
+     "order": 1,
+     "name": {
+      "sw": "Kitalu",
+      "en": "Nursery"
+     },
+     "lessons": [
+      {
+       "id": "cabbage-nursery-1",
+       "minutes": 3,
+       "scene": "nursery",
+       "title": {
+        "sw": "Kitalu bila kuoza",
+        "en": "A nursery without rot"
+       },
+       "body": {
+        "sw": "Kitalu cha upana wa mita 1, mistari ya sm 2 kina na nafasi ya sm 10 hadi 15. Usimwagilie kupita kiasi: miche huoza (damping-off). Komaza miche kwa kupunguza maji wiki 1 hadi 2 kabla ya kupandikiza.",
+        "en": "A nursery bed 1 m wide, drills 2 cm deep and 10 to 15 cm apart. Do not over-water: seedlings rot (damping-off). Harden the seedlings by cutting back water 1 to 2 weeks before transplanting."
+       },
+       "facts": [
+        {
+         "value": "1",
+         "unit": "m",
+         "label": {
+          "sw": "upana wa kitalu",
+          "en": "bed width"
+         }
+        },
+        {
+         "value": "1–2",
+         "unit": {
+          "sw": "wiki",
+          "en": "wk"
+         },
+         "label": {
+          "sw": "kukomaza miche",
+          "en": "hardening"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "ruler",
+         "text": {
+          "sw": "Mistari ya sm 2 kina, sm 10–15 kati yake.",
+          "en": "Drills 2 cm deep, 10–15 cm apart."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia kidogo, si kupita kiasi.",
+          "en": "Water little, never too much."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Punguza maji wiki 1–2 kabla ya kupandikiza.",
+          "en": "Cut back water 1–2 weeks before transplanting."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: Cabbage production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_06.pdf"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "transplanting",
+     "phase": "planting",
+     "order": 2,
+     "name": {
+      "sw": "Kupandikiza",
+      "en": "Transplanting"
+     },
+     "lessons": [
+      {
+       "id": "cabbage-transplanting-1",
+       "minutes": 3,
+       "scene": "plant",
+       "title": {
+        "sw": "Nafasi kulingana na ukubwa wa kichwa",
+        "en": "Spacing follows head size"
+       },
+       "body": {
+        "sw": "Aina zenye vichwa vikubwa: sm 60 × 60. Aina za vichwa vya wastani: sm 60 × 45. Pandikiza asubuhi au jioni ili miche isinyauke.",
+        "en": "Large-headed varieties: 60 × 60 cm. Medium heads: 60 × 45 cm. Transplant in the early morning or late evening so the seedlings do not wilt."
+       },
+       "facts": [
+        {
+         "value": "60 × 60",
+         "unit": "cm",
+         "label": {
+          "sw": "vichwa vikubwa",
+          "en": "large heads"
+         }
+        },
+        {
+         "value": "60 × 45",
+         "unit": "cm",
+         "label": {
+          "sw": "vichwa vya wastani",
+          "en": "medium heads"
+         }
+        }
+       ],
+       "spacing": {
+        "row": 60,
+        "plant": 60
+       },
+       "steps": [
+        {
+         "icon": "ruler",
+         "text": {
+          "sw": "Angalia pakiti ya mbegu kwa ukubwa wa kichwa.",
+          "en": "Check the seed packet for head size."
+         }
+        },
+        {
+         "icon": "sun",
+         "text": {
+          "sw": "Pandikiza wakati wa baridi wa siku.",
+          "en": "Transplant in the cool part of the day."
+         }
+        },
+        {
+         "icon": "drop",
+         "text": {
+          "sw": "Mwagilia mara baada ya kupandikiza.",
+          "en": "Water straight after transplanting."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: Cabbage production",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_06.pdf"
+        },
+        {
+         "title": "Nation, Seeds of Gold: harvest the best cabbages",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/feedback-follow-these-steps-to-harvest-the-best-cabbages-in-town-481694"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pests",
+     "phase": "growing",
+     "order": 3,
+     "name": {
+      "sw": "Magonjwa na wadudu",
+      "en": "Pests and diseases"
+     },
+     "lessons": [
+      {
+       "id": "cabbage-pests-1",
+       "minutes": 4,
+       "scene": "pest",
+       "title": {
+        "sw": "Kuoza kweusi (black rot) na nondo",
+        "en": "Black rot and diamondback moth"
+       },
+       "body": {
+        "sw": "Black rot ni ugonjwa wa bakteria unaobebwa na mbegu, udongo na mabaki ya mazao, na huenea wakati wa unyevu. Kinga: usafi wa shamba (choma au ondoa mabaki), aina zinazostahimili, na mzunguko wa angalau miaka 3 bila kabichi au sukuma. Nondo hushambulia kabichi kama sukuma.",
+        "en": "Black rot is a bacterial disease carried by seed, soil and crop debris, and it spreads in wet weather. Prevent it with field hygiene (remove or burn debris), resistant varieties and a rotation of at least 3 years without cabbage or kale. Diamondback moth attacks cabbage just like kale."
+       },
+       "facts": [
+        {
+         "value": "3+",
+         "unit": {
+          "sw": "miaka",
+          "en": "yrs"
+         },
+         "label": {
+          "sw": "mzunguko bila kabichi/sukuma",
+          "en": "rotation without cabbage/kale"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "icon": "x",
+         "text": {
+          "sw": "Ondoa na uharibu mabaki ya mazao.",
+          "en": "Remove and destroy crop debris."
+         }
+        },
+        {
+         "icon": "rotate",
+         "text": {
+          "sw": "Zungusha: miaka 3 bila jamii ya kabichi.",
+          "en": "Rotate: 3 years without the cabbage family."
+         }
+        },
+        {
+         "icon": "tick",
+         "text": {
+          "sw": "Chagua aina zinazostahimili black rot.",
+          "en": "Choose varieties that resist black rot."
+         }
+        },
+        {
+         "icon": "chat",
+         "text": {
+          "sw": "Ukiona dalili, mwambie TA wako.",
+          "en": "If you see signs, tell your TA."
+         }
+        }
+       ],
+       "dodont": {
+        "do": [
+         {
+          "sw": "Ukitumia dawa: tumia tu iliyosajiliwa na PCPB, fuata lebo, vaa kinga.",
+          "en": "If you use a pesticide: only a PCPB-registered product, follow the label, wear protective gear."
+         }
+        ],
+        "dont": [
+         {
+          "sw": "Usifanye kazi shambani majani yakiwa na maji: bakteria huenea.",
+          "en": "Do not work in the crop while leaves are wet: bacteria spread."
+         }
+        ]
+       },
+       "sources": [
+        {
+         "title": "MoALF/JICA SHEP PLUS: Cabbage pests and diseases",
+         "url": "https://www.jica.go.jp/project/english/kenya/015/materials/c8h0vm0000f7o8cj-att/materials_21.pdf"
+        },
+        {
+         "title": "FiBL: African organic agriculture training manual, cabbage",
+         "url": "https://www.fibl.org/fileadmin/documents/shop/1745-cabbage-manual-africa.pdf"
+        },
+        {
+         "title": "icipe thesis: companion crops against diamondback moth",
+         "url": "https://thehive.icipe.org/all-theses/239"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "harvest",
+     "phase": "harvest",
+     "order": 4,
+     "name": {
+      "sw": "Kuvuna",
+      "en": "Harvesting"
+     },
+     "lessons": [
+      {
+       "id": "cabbage-harvest-1",
+       "minutes": 3,
+       "scene": "harvest",
+       "title": {
+        "sw": "Vuna kichwa kikiwa kigumu",
+        "en": "Harvest when the head is firm"
+       },
+       "body": {
+        "sw": "Kichwa kiko tayari kikiwa kigumu ukikibonyeza. Kulingana na aina, ni siku 55 hadi 130 baada ya kupandikiza. Vuna kabla hakijapasuka: kuchelewa siku chache tu huleta kupasuka na magonjwa. Mwagilia sawasawa; maji mengi ghafla baada ya ukame hupasua vichwa. Vuna asubuhi na uache majani 2 hadi 3 ya nje kulinda kichwa.",
+        "en": "A head is ready when it feels firm when you press it. Depending on the variety, that is 55 to 130 days after transplanting. Harvest before it splits: a delay of just a few days brings splitting and disease. Water evenly; a sudden heavy watering after a dry spell splits heads. Harvest in the morning and leave 2 to 3 outer leaves to protect the head."
+       },
+       "facts": [
+        {
+         "value": "55–130",
+         "unit": {
+          "sw": "siku",
+          "en": "days"
+         },
+         "label": {
+          "sw": "hadi kuvuna, kulingana na aina",
+          "en": "to harvest, by variety"
+         }
+        },
+        {
+         "value": "2–3",
+         "label": {
+          "sw": "majani ya nje ya kulinda",
+          "en": "wrapper leaves to keep"
+         }
+        }
+       ],
+       "timeline": {
+        "total": 16,
+        "unit": {
+         "sw": "wiki",
+         "en": "weeks"
+        },
+        "marks": [
+         {
+          "at": 0,
+          "label": {
+           "sw": "Pandikiza",
+           "en": "Transplant"
+          }
+         },
+         {
+          "at": 3,
+          "label": {
+           "sw": "Palizi",
+           "en": "Weed"
+          }
+         },
+         {
+          "at": 8,
+          "label": {
+           "sw": "Aina za mapema",
+           "en": "Early varieties"
+          },
+          "harvest": true
+         },
+         {
+          "at": 16,
+          "label": {
+           "sw": "Aina za kuchelewa",
+           "en": "Late varieties"
+          },
+          "harvest": true
+         }
+        ]
+       },
+       "steps": [
+        {
+         "icon": "eye",
+         "text": {
+          "sw": "Bonyeza kichwa: kigumu = tayari.",
+          "en": "Press the head: firm = ready."
+         }
+        },
+        {
+         "icon": "cut",
+         "text": {
+          "sw": "Kata asubuhi, acha majani 2–3 ya nje.",
+          "en": "Cut in the morning, keep 2–3 outer leaves."
+         }
+        },
+        {
+         "icon": "basket",
+         "text": {
+          "sw": "Vuna vichwa vilivyopasuka mara moja.",
+          "en": "Harvest split heads straight away."
+         }
+        }
+       ],
+       "sources": [
+        {
+         "title": "The Standard: Why cabbages burst before full maturity",
+         "url": "https://www.standardmedia.co.ke/farmkenya/article/2001346780/why-cabbages-burst-before-full-maturity"
+        },
+        {
+         "title": "National Horticulture Board (India): Cabbage post-harvest",
+         "url": "https://www.nhb.gov.in/pdf/vegetable/cabbage/cab003.pdf"
+        },
+        {
+         "title": "Nation, Seeds of Gold: harvest the best cabbages",
+         "url": "https://nation.africa/kenya/business/seeds-of-gold/feedback-follow-these-steps-to-harvest-the-best-cabbages-in-town-481694"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "test": {
+    "id": "cabbage-test-1",
+    "questions": [
+     {
+      "id": "cabbage-q1",
+      "topic": "nursery",
+      "text": {
+       "sw": "Kuoza kwa miche (damping-off) husababishwa zaidi na nini?",
+       "en": "What mostly causes damping-off?"
+      },
+      "options": [
+       {
+        "sw": "Maji mengi kupita kiasi",
+        "en": "Too much water"
+       },
+       {
+        "sw": "Jua",
+        "en": "Sun"
+       },
+       {
+        "sw": "Upepo",
+        "en": "Wind"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Mwagilia kidogo kitaluni.",
+       "en": "Water lightly in the nursery."
+      }
+     },
+     {
+      "id": "cabbage-q2",
+      "topic": "transplanting",
+      "text": {
+       "sw": "Nafasi ya kabichi yenye vichwa vikubwa ni?",
+       "en": "Spacing for large-headed cabbage?"
+      },
+      "options": [
+       {
+        "sw": "sm 60 × 60",
+        "en": "60 × 60 cm"
+       },
+       {
+        "sw": "sm 20 × 20",
+        "en": "20 × 20 cm"
+       },
+       {
+        "sw": "sm 100 × 100",
+        "en": "100 × 100 cm"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Vichwa vya wastani: sm 60 × 45.",
+       "en": "Medium heads: 60 × 45 cm."
+      }
+     },
+     {
+      "id": "cabbage-q3",
+      "topic": "pests",
+      "text": {
+       "sw": "Black rot hubebwa na nini?",
+       "en": "What carries black rot?"
+      },
+      "options": [
+       {
+        "sw": "Mbegu, udongo na mabaki ya mazao",
+        "en": "Seed, soil and crop debris"
+       },
+       {
+        "sw": "Ndege",
+        "en": "Birds"
+       },
+       {
+        "sw": "Jua",
+        "en": "Sunlight"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Usafi na mzunguko wa miaka 3 hukinga.",
+       "en": "Hygiene and a 3-year rotation protect the crop."
+      }
+     },
+     {
+      "id": "cabbage-q4",
+      "topic": "pests",
+      "text": {
+       "sw": "Mzunguko wa black rot ni angalau miaka mingapi bila jamii ya kabichi?",
+       "en": "Black rot rotation: at least how many years without the cabbage family?"
+      },
+      "options": [
+       {
+        "sw": "Mwaka 1",
+        "en": "1 year"
+       },
+       {
+        "sw": "Miaka 3",
+        "en": "3 years"
+       },
+       {
+        "sw": "Hakuna haja",
+        "en": "Not needed"
+       }
+      ],
+      "answer": 1,
+      "explain": {
+       "sw": "Sukuma ni jamii ya kabichi pia.",
+       "en": "Kale is in the cabbage family too."
+      }
+     },
+     {
+      "id": "cabbage-q5",
+      "topic": "harvest",
+      "text": {
+       "sw": "Utajuaje kichwa cha kabichi kiko tayari?",
+       "en": "How do you know a cabbage head is ready?"
+      },
+      "options": [
+       {
+        "sw": "Ni kigumu ukikibonyeza",
+        "en": "It feels firm when pressed"
+       },
+       {
+        "sw": "Kimepasuka",
+        "en": "It has split"
+       },
+       {
+        "sw": "Kina maua",
+        "en": "It has flowers"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Vuna kabla hakijapasuka.",
+       "en": "Harvest before it splits."
+      }
+     },
+     {
+      "id": "cabbage-q6",
+      "topic": "harvest",
+      "text": {
+       "sw": "Ni nini husababisha vichwa kupasuka?",
+       "en": "What makes heads split?"
+      },
+      "options": [
+       {
+        "sw": "Kuchelewa kuvuna na maji mengi ghafla baada ya ukame",
+        "en": "Late harvest and sudden heavy water after dry spell"
+       },
+       {
+        "sw": "Kuvuna asubuhi",
+        "en": "Harvesting in the morning"
+       },
+       {
+        "sw": "Nafasi sahihi",
+        "en": "Correct spacing"
+       }
+      ],
+      "answer": 0,
+      "explain": {
+       "sw": "Mwagilia sawasawa na vuna kwa wakati.",
+       "en": "Water evenly and harvest on time."
+      }
+     }
+    ]
+   },
+   "curatedOn": "2026-12-16"
   }
  ]
 }

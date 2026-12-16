@@ -1,12 +1,13 @@
 // Shared UI pieces: voice-or-type field (FR5), photo picker (AC6.5), sheets, chips, rings.
 import { h, icon } from './dom.js';
+import { cropArt } from './art.js';
 import { compressImage, dataUrlBytes } from '../core/photo.js';
 import { AudioKeeper } from '../services/speech.js';
 
 export function toast(msg, kind = 'ok') {
   const host = document.getElementById('toasts');
   const el = h('div', { class: `toast ${kind}`, role: 'status' }, msg);
-  host.append(el);
+  host.replaceChildren(el); // one message at a time: the newest replaces the last
   setTimeout(() => el.classList.add('out'), 2600);
   setTimeout(() => el.remove(), 3100);
 }
@@ -68,13 +69,19 @@ export function seg(options, value, onChange, label) {
   return el;
 }
 
-/** The yellow arc under one key phrase (brand device; once per screen). */
+/** The highlighted words in a headline (yellow, no underline). */
 export function arc(text) {
-  const s = h('span', { class: 'arc' }, text);
-  const svg = h('svg', { viewBox: '0 0 100 12', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-  svg.innerHTML = '<path d="M2 9 Q50 1 98 8"/>';
-  s.append(svg);
-  return s;
+  return h('span', { class: 'accent' }, text);
+}
+
+/** Every screen's header band: kicker + title (+ extra), continuing the green top bar. */
+export function pageHead(kicker, title, ...extra) {
+  return h('section', { class: 'band' }, h('div', { class: 'wrap' }, kicker ? h('span', { class: 'kicker' }, kicker) : null, h('h1', {}, title), ...extra));
+}
+
+/** A screen: header band, then the content on the canvas. */
+export function page({ cls = '', kicker, title, extra = [] }, ...children) {
+  return h('div', { class: cls }, pageHead(kicker, title, ...extra), h('div', { class: 'wrap pad' }, ...children));
 }
 
 export function field(label, control, hint) {
@@ -181,4 +188,17 @@ export function getGps(app, timeout = 8000) {
 
 export function emptyState(text, action) {
   return h('div', { class: 'empty' }, icon('leaf', 'ic big'), h('p', {}, text), action);
+}
+
+/** Season nudge: "it's planting time, study this lesson". n comes from app.nudge(). */
+export function nudgeCard(app, n, cls = '') {
+  if (!n) return null;
+  const art = h('span', { class: 'cc-art', 'aria-hidden': 'true' }); art.innerHTML = cropArt(n.crop.art || n.crop.id, '');
+  return h('a', { class: `nudge ${cls}`, href: `#/trainings/${n.crop.id}/lesson/${n.lesson.id}` },
+    art,
+    h('span', { class: 'nudge-main' },
+      h('span', { class: 'kicker' }, icon('bell', 'ic sm'), ' ', app.t(`nudge.${n.phase}.title`)),
+      h('b', {}, app.pick(n.lesson.title)),
+      h('small', {}, app.t(n.done ? 'nudge.revise' : `nudge.${n.phase}.body`, { crop: app.pick(n.crop.name) }))),
+    h('span', { class: 'go' }, icon('arrow')));
 }

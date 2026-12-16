@@ -6,6 +6,7 @@ import { Session, MetaStore } from './core/session.js';
 import { SyncEngine } from './core/sync.js';
 import { mergeFlags, statusOf, memberFacts } from './core/rules.js';
 import { datasetPath } from './core/dataset.js';
+import { phaseOn, nudgeFor, groupCropOrder } from './core/season.js';
 import { Backend } from './services/backend.js';
 import { HttpAdviceService } from './services/advice-http.js';
 import { LocalTransport, HttpTransport, ApiClient } from './services/transport.js';
@@ -57,9 +58,10 @@ function match(full) {
 }
 
 async function boot() {
-  const [appConfig, flagDefaults, statusRules, taskTypes, yieldFactors, sw, en] = await Promise.all([
+  const [appConfig, flagDefaults, statusRules, taskTypes, yieldFactors, sw, en, seasonCalendar] = await Promise.all([
     json('config/app-config.json'), json('config/flags.json'), json('config/status-rules.json'),
     json('config/task-types.json'), json('config/yield-factors.json'), json('i18n/sw.json'), json('i18n/en.json'),
+    json('config/season-calendar.json'),
   ]);
   const meta = new MetaStore(localStorage);
   const i18n = createI18n({ sw, en }, meta.get('lang', 'sw'));
@@ -104,6 +106,19 @@ async function boot() {
     get store() { return session.store; },
     flags: () => mergeFlags(flagDefaults, app.cache.flags || {}),
     consent: () => app.cache.consent,
+    // Season phase for the GL's region; demo controls can pin a phase to show each nudge.
+    seasonPhase: () => {
+      const pinned = app.flags().demo_controls && meta.get('demoSeasonPhase', '');
+      if (pinned) return { phase: pinned, pinned: true };
+      return phaseOn(new Date(), seasonCalendar, session.profile?.region);
+    },
+    async nudge() {
+      const ph = app.seasonPhase();
+      if (!ph) return null;
+      const done = (await session.store.get('learn:done', {})) || {};
+      const n = nudgeFor({ phase: ph.phase, catalog: app.cache.catalog, cropOrder: groupCropOrder(app.cache.members?.members), done });
+      return n && { ...n, pinned: !!ph.pinned };
+    },
     statusColour: (s) => statusRules.colours[s] || '#5A6461',
     memberStatus: (m) => statusOf(memberFacts(m, appConfig.VISITS_PER_SEASON, seasonProgress()), statusRules),
     go: (path) => { if (location.hash === `#/${path}`) render(); else location.hash = `#/${path}`; },
@@ -176,7 +191,7 @@ async function boot() {
     const isHome = !current || current.def.tab === 'home' && current.def.screen === welcomeScreen;
     top.append(
       shell && !isHome ? h('button', { class: 'icon-btn', type: 'button', 'aria-label': app.t('common.back'), onClick: app.back }, icon('back')) : h('span', { class: 'brandmark' }, 'Tupande'),
-      h('h1', { class: 'top-title' }, shell && current && !isHome ? app.t(current.def.title) : ''),
+      h('span', { class: 'top-title' }),
       h('div', { class: 'top-actions' },
         h('button', { type: 'button', class: 'lang', 'aria-label': app.t('settings.language'), onClick: () => app.setLang(i18n.lang === 'sw' ? 'en' : 'sw') },
           h('b', { class: i18n.lang === 'sw' ? 'on' : '' }, 'SW'), h('span', {}, '·'), h('b', { class: i18n.lang === 'en' ? 'on' : '' }, 'EN')),
@@ -185,9 +200,22 @@ async function boot() {
     if (shell) {
       const tabs = [['home', 'home', 'nav.home'], ['members', 'people', 'nav.members'], ['yield', 'chart', 'nav.yield'], ['msaidizi', 'chat', 'nav.msaidizi'], ['trainings', 'book', 'nav.trainings']];
       for (const [r, ic, key] of tabs) {
-        nav.append(h('a', { href: `#/${r}`, class: 'tab', 'aria-current': current?.def.tab === r ? 'page' : null }, icon(ic), h('span', {}, app.t(key))));
+        const dot = r === 'trainings' && app.cache.nudge && !app.cache.nudge.done ? h('i', { class: 'nudge-dot', 'aria-hidden': 'true' }) : null;
+        nav.append(h('a', { href: `#/${r}`, class: 'tab', 'aria-current': current?.def.tab === r ? 'page' : null }, icon(ic), h('span', {}, app.t(key)), dot));
       }
     }
+  }
+
+  // Device notification for a new season nudge: once per phase and lesson, only if the GL
+  // switched it on in Settings and the browser allowed it. Text is fixed; no personal data.
+  function notifyNudge(n) {
+    if (!n || n.done || !meta.get('notifyNudges', false) || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    const key = `${n.phase}:${n.lesson.id}`;
+    if (meta.get('lastNudge', '') === key) return;
+    meta.set('lastNudge', key);
+    const title = app.t(`nudge.${n.phase}.title`);
+    const body = app.t('nudge.notify_body', { lesson: i18n.pick(n.lesson.title), crop: i18n.pick(n.crop.name) });
+    navigator.serviceWorker?.ready.then(reg => reg.showNotification(title, { body, icon: 'icon.svg', tag: 'gl-nudge', data: { url: `#/trainings/${n.crop.id}/lesson/${n.lesson.id}` } })).catch(() => {});
   }
 
   async function render() {
@@ -198,7 +226,10 @@ async function boot() {
       if (current.def.open && !session.unlocked) view = await current.def.screen(app, current.params);
       else if (!session.unlocked) view = session.hasLocalAccount ? await lockScreen(app) : await loginScreen(app);
       else if (!app.cache.consent) view = await consentScreen(app);
-      else view = await current.def.screen(app, current.params);
+      else {
+        try { app.cache.nudge = await app.nudge(); notifyNudge(app.cache.nudge); } catch { app.cache.nudge = null; }
+        view = await current.def.screen(app, current.params);
+      }
     } catch (err) {
       log.error('render_failed', { route: path, message: err.message });
       view = h('div', { class: 'wrap pad' }, h('p', { class: 'warn-box' }, app.t('common.error')));

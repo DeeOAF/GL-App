@@ -7,8 +7,10 @@ An offline-first mobile web app (PWA) for Group Leaders, for smartphones and tab
 Every external system runs on **mock adapters**. The app starts from the **pilot dataset**
 (`fixtures/pilot/`): 40 real Mount Kenya and Coast groups from Odoo, with their real loan products,
 enrollment dates, delivery status and repayment. Group names are real; **every farmer and Group
-Leader name and phone number is replaced with a code**. Training content, advice and yield factors
-are still placeholders, not real agronomy.
+Leader name and phone number is replaced with a code**. Advice and yield factors are still placeholders.
+Trainings: the seven original crops are placeholders; **potato, managu, kale and cabbage are curated drafts** from
+public sources (KALRO, SHEP, CIP and others), with drawn pictures, a quiz with explanations, season nudges and a
+Guru score. They need agronomy and Kiswahili review before GLs use them (DECISIONS 9a-9c).
 
 Defaults for every TO CONFIRM item are in [`DECISIONS.md`](DECISIONS.md).
 

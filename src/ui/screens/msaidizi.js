@@ -4,11 +4,11 @@
 //   "AI advice, not approved", shows its confidence and sources, and always tells the GL to check with the TA.
 // With no answer, or low confidence, the only action is "Send to TA" (NFR6).
 import { h, icon } from '../dom.js';
-import { voiceField, photoPicker, field, select, getGps, toast, emptyState } from '../components.js';
+import { voiceField, photoPicker, field, select, getGps, toast, emptyState, page } from '../components.js';
 import { isUnlocked } from '../../core/rules.js';
 import { randomId } from '../../core/crypto.js';
 
-const CROPS = ['maize', 'beans', 'soyabean', 'sunflower', 'chia', 'groundnuts', 'chilli'];
+const CROPS = ['maize', 'beans', 'soyabean', 'sunflower', 'chia', 'groundnuts', 'chilli', 'potato', 'nightshade', 'kale', 'cabbage'];
 let chat = [];
 const REASONS = ['model_unsure', 'low_confidence', 'refusal', 'unreadable', 'ai_not_configured', 'ai_busy', 'ai_unreachable', 'ai_error', 'ai_bad_request', 'bad_photo', 'too_large'];
 
@@ -98,7 +98,7 @@ export async function msaidiziScreen(app) {
     draw();
   };
   draw();
-  return h('div', { class: 'msaidizi wrap' },
+  return page({ cls: 'msaidizi', kicker: app.t('msaidizi.kicker'), title: app.t('msaidizi.title') },
     h('div', { class: 'ms-top' },
       h('a', { class: 'btn btn-green', href: '#/msaidizi/problem' }, icon('leaf'), app.t('msaidizi.problem')),
       h('a', { class: 'btn btn-quiet', href: '#/reports/new?type=question' }, icon('send'), app.t('msaidizi.escalate'))),
@@ -181,5 +181,5 @@ export async function adviceFlowScreen(app) {
     h('button', { type: 'button', class: 'btn btn-green', onClick: () => { if (validate()) { s.step++; draw(); } } }, nextLabel || app.t('common.next')));
   const draw = () => { drawSteps(); body.replaceChildren(...[step1, step2, step3, step4][s.step - 1]()); };
   draw();
-  return h('div', { class: 'wrap pad advice' }, steps, h('div', { class: 'card' }, body));
+  return page({ cls: 'advice', kicker: app.t('msaidizi.title'), title: app.t('advice.title'), extra: [steps] }, h('div', { class: 'card' }, body));
 }

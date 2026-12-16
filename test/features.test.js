@@ -156,7 +156,7 @@ test('AC9.1-AC9.3, AC9.8: catalog puts region crops first, stages come from cont
   const d = await loggedIn(w);
   await d.sync.pull();
   const cat = await d.session.store.get('cache:catalog');
-  assert.equal(cat.crops.length, 7);
+  assert.equal(cat.crops.length, 11); // 7 placeholder + 4 curated drafts
   assert.deepEqual(cat.crops.slice(0, 5).map(c => c.inRegion), [true, true, true, true, true]);
   assert.equal(cat.crops.at(-1).inRegion, false);
   const chilli = cat.crops.find(c => c.id === 'chilli');

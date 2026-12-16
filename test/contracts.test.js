@@ -52,7 +52,7 @@ for (const [name, make] of Object.entries(ADAPTERS)) {
 
   test(`${name}: LearningService`, async () => {
     const c = await a.learning.getCatalog('Region North');
-    assert.ok(c.version); assert.equal(c.crops.length, 7);
+    assert.ok(c.version); assert.equal(c.crops.length, 11); // 7 placeholder crops + 4 curated drafts (DECISIONS 9)
     for (const crop of c.crops) { assert.ok(crop.stages.length > 0); assert.equal(typeof crop.inRegion, 'boolean'); for (const s of crop.stages) assert.equal(s.lessons.every(l => !('body' in l)), true); }
     const full = await a.learning.getCrop('maize');
     assert.ok(full.test.questions.every(q => 'answer' in q && q.topic));

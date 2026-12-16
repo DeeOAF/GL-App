@@ -4,6 +4,7 @@
 //
 // The same class runs in the browser (static demo, persisted to localStorage) and in Node
 // (server.js, persisted to data/state.json). handle(op, payload, ctx) is the whole API.
+import { leaderboard } from '../core/guru.js';
 import { hashPin, verifyPin, randomId, randomDigits, newDataKeyRaw, toHex } from '../core/crypto.js';
 import { isoWeek } from '../core/time.js';
 import { mergeFlags, evidenceFor, evidenceSatisfied } from '../core/rules.js';
@@ -312,6 +313,13 @@ const OPS = {
       acks.push({ key: ev.key, ...ack });
     }
     return ok({ acks });
+  },
+
+  // Guru score (trainings screen). Pseudonymous: no names or ids of other GLs leave the server.
+  async 'learn.leaderboard'(_p, ctx) {
+    const { gl, error } = await this.session(ctx); if (error) return fail(error);
+    const crops = (this.fx.content.crops || []).map(c => c.id);
+    return ok(leaderboard({ gls: this.fx.register.gls, groups: this.fx.register.groups, tests: this.db.tests, me: gl.id, crops, sample: !!this.flags().demo_controls }));
   },
 
   async 'sync.pull'({ since }, ctx) {

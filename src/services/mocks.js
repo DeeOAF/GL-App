@@ -123,8 +123,8 @@ export class MockLearningService {
   constructor(content, db) { this.content = content; this.db = db; db.learning ??= { results: [] }; }
   async getCatalog(region) {
     const crops = this.content.crops.map(c => ({
-      id: c.id, name: c.name, regions: c.regions, inRegion: c.regions.includes(region),
-      stages: c.stages.map(s => ({ id: s.id, order: s.order, name: s.name, lessons: s.lessons.map(({ body, ...l }) => l) })),
+      id: c.id, name: c.name, regions: c.regions, inRegion: c.regions.includes(region), status: c.status || 'placeholder', art: c.art || c.id,
+      stages: c.stages.map(s => ({ id: s.id, order: s.order, name: s.name, phase: s.phase || null, lessons: s.lessons.map(l => ({ id: l.id, title: l.title, minutes: l.minutes, scene: l.scene || null })) })),
       questions: c.test.questions.length,
     }));
     crops.sort((a, b) => Number(b.inRegion) - Number(a.inRegion)); // region's crops first (AC9.1)

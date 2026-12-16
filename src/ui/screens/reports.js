@@ -1,10 +1,10 @@
 // Reports to the TA (FR6): question or progress, text and/or voice, photos, GPS; statuses
 // saved -> sent -> seen -> answered; the TA's reply comes back to the same thread.
 import { h, icon } from '../dom.js';
-import { voiceField, photoPicker, field, select, getGps, seg, emptyState } from '../components.js';
+import { voiceField, photoPicker, field, select, getGps, seg, emptyState, page } from '../components.js';
 import { randomId } from '../../core/crypto.js';
 
-const CROPS = ['maize', 'beans', 'soyabean', 'sunflower', 'chia', 'groundnuts', 'chilli'];
+const CROPS = ['maize', 'beans', 'soyabean', 'sunflower', 'chia', 'groundnuts', 'chilli', 'potato', 'nightshade', 'kale', 'cabbage'];
 
 export function allThreads(app) {
   const sent = app.cache.threads || [];
@@ -18,8 +18,8 @@ const farmerName = (app, id) => (app.cache.members?.members || []).find(m => m.i
 
 export async function reportsScreen(app) {
   const list = allThreads(app);
-  return h('div', { class: 'wrap pad' },
-    h('div', { class: 'sh' }, h('h2', {}, app.t('reports.title')), h('a', { class: 'btn btn-yellow', href: '#/reports/new' }, icon('send'), app.t('reports.new'))),
+  return page({ cls: 'reports', kicker: app.t('reports.kicker'), title: app.t('reports.title'),
+    extra: [h('div', { class: 'row-actions' }, h('a', { class: 'btn btn-yellow', href: '#/reports/new' }, icon('send'), app.t('reports.new')))] },
     list.length ? h('ul', { class: 'threads' }, list.map(t => h('li', {}, h('a', { href: `#/reports/${t.threadId || t.clientId}`, class: `thread st-${t.status}` },
       h('span', { class: 'th-top' }, h('span', { class: 'chip' }, app.t(`reports.type.${t.type}`)), h('span', { class: `chip rs-${t.status}` }, app.t(`reports.status.${t.status}`))),
       h('b', {}, t.text || app.t('reports.voice_only')),
@@ -46,7 +46,7 @@ export async function newReportScreen(app, params = {}) {
   const photos = photoPicker(app, { max: 3, label: app.t('reports.photos') });
   const err = h('p', { class: 'form-err', role: 'alert' });
   const submit = h('button', { class: 'btn btn-green btn-block', type: 'submit' }, icon('send'), app.t('reports.send'));
-  return h('div', { class: 'wrap pad' }, h('form', { class: 'card report-form', onSubmit: async (e) => {
+  return page({ cls: 'report-new', kicker: app.t('reports.kicker'), title: app.t('reports.new') }, h('form', { class: 'card report-form', onSubmit: async (e) => {
     e.preventDefault(); err.textContent = '';
     submit.disabled = true;
     const audio = await text.audio();
@@ -71,7 +71,7 @@ export async function threadScreen(app, { id }) {
   if (!t) return h('div', { class: 'wrap pad' }, emptyState(app.t('reports.not_found')));
   const steps = ['saved', 'sent', 'seen', 'answered'];
   const at = steps.indexOf(t.status);
-  return h('div', { class: 'wrap pad thread-view' },
+  return page({ cls: 'thread-view', kicker: app.t(`reports.type.${t.type}`), title: app.t('reports.thread') },
     h('ol', { class: 'status-steps' }, steps.map((s, i) => h('li', { class: i <= at ? 'done' : '' }, h('i', {}), app.t(`reports.status.${s}`)))),
     t.status === 'failed' ? h('p', { class: 'warn-box' }, app.t('reports.failed')) : null,
     h('div', { class: 'chat' },

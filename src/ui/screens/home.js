@@ -1,6 +1,6 @@
 // Login (FR1), PIN lock (AC1.5), consent (NFR4), Welcome and priorities (FR2, FR8).
 import { h, icon } from '../dom.js';
-import { toast, sheet, statusChip, progressBar, arc, field, voiceField, photoPicker } from '../components.js';
+import { toast, sheet, statusChip, progressBar, arc, field, voiceField, photoPicker, nudgeCard, pageHead } from '../components.js';
 import { completionMeasure } from '../../core/measure.js';
 import { evidenceFor, evidenceSatisfied } from '../../core/rules.js';
 import { parseStatusUtterance } from '../../core/voice.js';
@@ -92,13 +92,12 @@ export async function consentScreen(app) {
   const loc = h('input', { type: 'checkbox', id: 'c-loc' });
   const err = h('p', { class: 'form-err', role: 'alert' });
   const row = (input, title, text) => h('label', { class: 'check', for: input.id }, input, h('span', {}, h('b', {}, title), h('small', {}, text)));
-  return h('div', { class: 'wrap narrow pad' },
+  return h('div', { class: 'consent-page' }, pageHead(app.t('consent.kicker'), app.t('consent.title')), h('div', { class: 'wrap narrow pad' },
     h('form', { class: 'card consent', onSubmit: (e) => {
       e.preventDefault();
       if (!data.checked) { err.textContent = app.t('consent.need_data'); return; }
       app.saveConsent({ data: true, photos: photos.checked, location: loc.checked });
     } },
-      h('h2', {}, app.t('consent.title')),
       h('p', {}, app.t('consent.intro')),
       h('ul', { class: 'ticks' }, ['consent.p1', 'consent.p2', 'consent.p3', 'consent.p4'].map(k => h('li', {}, icon('tick'), app.t(k)))),
       row(data, app.t('consent.data'), app.t('consent.data_text')),
@@ -106,7 +105,7 @@ export async function consentScreen(app) {
       row(loc, app.t('consent.location'), app.t('consent.location_text')),
       err,
       h('button', { class: 'btn btn-green btn-block', type: 'submit' }, app.t('consent.agree')),
-      h('p', { class: 'hint' }, app.t('consent.change_later'))));
+      h('p', { class: 'hint' }, app.t('consent.change_later')))));
 }
 
 // ---------------- Welcome and priorities ----------------
@@ -176,8 +175,8 @@ export async function welcomeScreen(app) {
         h('p', { class: 'lede' }, app.t('home.lede_a'), ' ', arc(app.t('home.lede_b'))),
         plan ? h('div', { class: 'po-progress' },
           progressBar(m.share, app.t('home.progress_label')),
-          h('span', { class: 'num' }, app.t('home.progress', { done: doneCount, total: items.length, pct: Math.round(m.share * 100) }))) : null),
-      h('svg', { class: 'leaf-bg', viewBox: '0 0 100 100', 'aria-hidden': 'true', html: '<path d="M20 85 C20 40 50 15 88 12 C85 50 60 80 20 85 Z M20 85 L70 35"/>' })),
+          h('span', { class: 'num' }, app.t('home.progress', { done: doneCount, total: items.length, pct: Math.round(m.share * 100) }))) : null)),
+    app.cache.nudge && !app.cache.nudge.done ? h('div', { class: 'wrap' }, nudgeCard(app, app.cache.nudge, 'lifted')) : null,
     h('div', { class: 'wrap home-grid' },
       h('section', { class: 'sec prio' },
         h('div', { class: 'sh' }, h('h2', {}, app.t('home.priorities')), syncLine),

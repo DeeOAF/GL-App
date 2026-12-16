@@ -98,6 +98,41 @@ no call duration (the app cannot see whether the call connected).
 `TEST_PASS_MARK: 0.7`, `TEST_MAX_ATTEMPTS: null` (unlimited), every attempt recorded.
 `unlock_rules: {}` means no gating. Example to gate Msaidizi: `{"msaidizi": {"requiresPassed": ["maize"]}}`.
 
+### 9a. Curated trainings: potato, managu, kale, cabbage (DRAFT, needs agronomy review)
+The product owner asked (16 Dec 2026) for trainings on potatoes and vegetables (managu, kales, cabbage), curated
+from public sources for an African farmer. This overrides the spec's "no invented agronomy" rule **for these four
+crops only**, on these terms:
+- Every lesson is a **draft** (`status: "draft"` in `fixtures/content.json`), shown with a "Rasimu / Draft" note and
+  its sources. Source list: KALRO (navcdp.kalro.org), MoALF/JICA SHEP PLUS crop materials, CIP, WorldVeg, Infonet
+  Biovision, icipe, FiBL, ECHO, NHB and Kenyan farming press. Figures (spacing, days to harvest, storage) were taken
+  from those sources' published summaries; they could not be checked against every full document from this build.
+- **Before GLs use them**: an agronomist checks every number and test answer, and a native speaker checks the Kiswahili.
+- Source of truth for the text: `scripts/curated-crops.mjs`; `node scripts/build-content.mjs` merges it into
+  `fixtures/content.json` (content version `content-0.2`). The 7 placeholder crops are unchanged.
+- Pictures are drawn in code (`src/ui/art.js`): flat shapes in the brand palette, no copied photos, all offline.
+- Each crop has 4 to 6 lessons and a 6-question test with an explanation per answer; the result screen shows the score
+  and every answer with the right one and why.
+
+### 9b. Season nudges
+- Phases (`land_prep`, `planting`, `growing`, `harvest`) per region come from `config/season-calendar.json`.
+  **Placeholder dates** from Kenya's long and short rains; TO CONFIRM with agronomy per region (and ideally per crop).
+- The nudge picks the group's most-grown crop (from the member list) that has a lesson for the current phase, an
+  unread lesson first. It shows on Home (only while unread) and on Trainings, with a dot on the Trainings tab.
+- Phone notifications are **off by default**; the GL turns them on in Settings. At most one per phase and lesson.
+  Text is fixed (crop and lesson title), no personal data.
+- Demo controls can pin a phase to show each nudge (`demoSeasonPhase`, device only).
+
+### 9c. Guru score
+- Points per crop = best test score on that crop (0-100); Guru score = the sum. Levels: starter 0, learner 100,
+  skilled 250, guru 450 (`GURU_LEVELS` in `src/core/guru.js`; TO CONFIRM).
+- Shown: own score and level, rank in the territory (the group's region) and in the country, top 5 in each (plus the
+  GL's own row), and the average per territory and for the country.
+- **Privacy**: other GLs appear only as "Kiongozi NN" (position in the register); no names, ids or phones leave the
+  server (`learn.leaderboard`, tested). Whether GLs may see each other's scores at all, even pseudonymously, is
+  **TO CONFIRM** with the programme and consent owners.
+- With demo controls on, GLs with no results get a stable **sample** score, labelled as sample on screen. Off in a real
+  deployment because demo controls are off there.
+
 ## 10. Photo approval (AC9.6)
 Stored and visible to the TA with status `submitted`. No approval workflow. Not counted as verified activity
 until confirmed.
@@ -116,7 +151,7 @@ runs the mock backend inside the browser. **No production deploy until written T
 | Kept voice audio (AC5.4) | kept, Opus at 16 kbps, max 60 s and 600 KB | `keep_voice_audio`, `AUDIO_MAX_SECONDS`, `AUDIO_MAX_BYTES` |
 | Read Msaidizi replies aloud (AC5.6) | off | flag `msaidizi_read_aloud` |
 | Visits per season | 3 | `VISITS_PER_SEASON` |
-| Season progress used by status rules | 0.67 (fixed placeholder) | `seasonProgress()` in `src/app.js`; needs the season calendar |
+| Season progress used by status rules | 0.67 (fixed placeholder) | `seasonProgress()` in `src/app.js`; could later use `config/season-calendar.json` |
 | Member status rules (AC4.5) | placeholder: needs a visit if no visit in 30 days or repaid < 30%; watch if behind on visits or repaid < 60% | `config/status-rules.json` |
 | Sync retry | 2 s base, doubling, max 5 min, with jitter; periodic sync every 2 min while open | `SYNC_RETRY_*`, `SYNC_INTERVAL_MS` |
 | Delta sync | each section is sent only if changed since the last pull (same-millisecond changes are resent rather than missed) | `sync.pull` in `src/services/backend.js` |
@@ -131,3 +166,4 @@ runs the mock backend inside the browser. **No production deploy until written T
 | Prototype layout | `docs/prototype/` was not provided, so screens follow section 5 of the spec and the Tupande brand skill. **Please share the November prototype** so the layout can be matched | |
 | Admin interface | CLI (`admin.js`) against `server.js`, plus a demo-controls page that also stands in for the TA side | `admin.js`, `#/demo` |
 | Demo controls | on (`demo_controls: true`); turn off before any GL uses the app | `config/flags.json` |
+| Look and feel | one system on every screen: green header band, warm canvas, white surfaces, no rules, borders or divider lines; state is shown by fill colour, not outlines; one toast at a time | `styles.css`, `page()`/`pageHead()` in `src/ui/components.js` |

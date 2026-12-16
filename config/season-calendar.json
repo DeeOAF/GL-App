@@ -1,0 +1,26 @@
+{
+ "_note": "Season phases per region, used for the training nudges. PLACEHOLDER based on Kenya's two rainy seasons (long rains from about March, short rains from about October); TO CONFIRM with agronomy per region and crop. Dates are month-day, inclusive; a region without an entry uses 'default'.",
+ "regions": {
+  "Mount Kenya": [
+   { "from": "01-01", "to": "02-10", "phase": "harvest" },
+   { "from": "02-11", "to": "03-10", "phase": "land_prep" },
+   { "from": "03-11", "to": "04-20", "phase": "planting" },
+   { "from": "04-21", "to": "06-30", "phase": "growing" },
+   { "from": "07-01", "to": "08-31", "phase": "harvest" },
+   { "from": "09-01", "to": "09-30", "phase": "land_prep" },
+   { "from": "10-01", "to": "11-10", "phase": "planting" },
+   { "from": "11-11", "to": "12-31", "phase": "growing" }
+  ],
+  "Coast": [
+   { "from": "01-01", "to": "02-28", "phase": "harvest" },
+   { "from": "03-01", "to": "03-31", "phase": "land_prep" },
+   { "from": "04-01", "to": "05-10", "phase": "planting" },
+   { "from": "05-11", "to": "07-31", "phase": "growing" },
+   { "from": "08-01", "to": "09-15", "phase": "harvest" },
+   { "from": "09-16", "to": "10-10", "phase": "land_prep" },
+   { "from": "10-11", "to": "11-15", "phase": "planting" },
+   { "from": "11-16", "to": "12-31", "phase": "growing" }
+  ],
+  "default": "Mount Kenya"
+ }
+}

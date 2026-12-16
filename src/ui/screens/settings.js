@@ -1,7 +1,7 @@
 // Settings (language, sync, data usage, consent, lock) and the demo controls page, which stands in
 // for the admin interface (section 3) and the TA side of the queue while those are mocks.
 import { h, icon } from '../dom.js';
-import { seg, toast, confirmSheet, field, select } from '../components.js';
+import { seg, toast, confirmSheet, field, select, pageHead } from '../components.js';
 import { datasetPath } from '../../core/dataset.js';
 
 export async function settingsScreen(app) {
@@ -11,10 +11,19 @@ export async function settingsScreen(app) {
   const c = app.consent() || {};
   const kb = (b) => app.i18n.num(b / 1024, 1);
   const toggle = (key, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!c[key], onChange: (e) => app.saveConsent({ data: true, photos: c.photos, location: c.location, [key]: e.target.checked }) }), h('span', {}, h('b', {}, label)));
-  return h('div', { class: 'wrap pad settings' },
+  return h('div', { class: 'settings' }, pageHead(app.session.profile?.groupName || '', app.t('settings.title')), h('div', { class: 'wrap pad' },
     h('section', { class: 'card' },
       h('h2', {}, app.t('settings.language')),
       seg([['sw', 'Kiswahili'], ['en', 'English']], app.i18n.lang, (v) => app.setLang(v), app.t('settings.language'))),
+    h('section', { class: 'card' },
+      h('h2', {}, app.t('nudge.settings_title')),
+      h('p', { class: 'hint' }, app.t('nudge.settings_text')),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!app.meta.get('notifyNudges', false), onChange: async (e) => {
+        let on = e.target.checked;
+        if (on && typeof Notification !== 'undefined' && Notification.permission !== 'granted') on = (await Notification.requestPermission().catch(() => 'denied')) === 'granted';
+        if (e.target.checked && !on) { e.target.checked = false; toast(app.t('nudge.blocked'), 'warn'); }
+        app.meta.set('notifyNudges', on);
+      } }), h('span', {}, h('b', {}, app.t('nudge.settings_toggle'))))),
     h('section', { class: 'card' },
       h('h2', {}, app.t('settings.sync')),
       h('dl', { class: 'kvs' },
@@ -46,13 +55,13 @@ export async function settingsScreen(app) {
           if (ok) app.switchAccount();
         } }, app.t('settings.switch')))),
     app.flagDefaults.demo_controls ? h('p', { class: 'demo-link' }, h('a', { href: '#/demo' }, icon('gear'), app.t('demo.open'))) : null,
-    h('p', { class: 'hint center' }, app.t('settings.about', { mode: app.t(`settings.mode.${app.mode}`) })));
+    h('p', { class: 'hint center' }, app.t('settings.about', { mode: app.t(`settings.mode.${app.mode}`) }))));
 }
 
 // ---------------- Demo controls ----------------
 export async function demoScreen(app) {
   if (!app.flagDefaults.demo_controls) return h('div', { class: 'wrap pad' }, h('p', {}, app.t('demo.off')));
-  const wrap = h('div', { class: 'wrap pad demo' });
+  const wrap = h('div', { class: 'wrap pad' });
   const admin = (op, p = {}) => app.api.call(op, p, { admin: true }).then(r => r.data);
   const keyIn = h('input', { type: 'password', value: app.api.adminKey || '', placeholder: 'ADMIN_KEY' });
   const draw = async () => {
@@ -60,6 +69,11 @@ export async function demoScreen(app) {
     if (app.mode === 'http') blocks.push(h('div', { class: 'card' }, field(app.t('demo.admin_key'), keyIn), h('button', { class: 'btn btn-quiet btn-sm', type: 'button', onClick: () => { app.api.adminKey = keyIn.value; draw(); } }, app.t('common.save'))));
     blocks.push(h('section', { class: 'card' }, h('h2', {}, app.t('demo.network')),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: app.demo.offline, onChange: (e) => { app.setDemoOffline(e.target.checked); toast(app.t(e.target.checked ? 'demo.now_offline' : 'demo.now_online')); } }), h('span', {}, h('b', {}, app.t('demo.simulate_offline')), h('small', {}, app.t('demo.simulate_offline_text'))))));
+    const phaseNow = app.meta.get('demoSeasonPhase', '');
+    blocks.push(h('section', { class: 'card' }, h('h2', {}, app.t('demo.season')), h('p', { class: 'hint' }, app.t('demo.season_text')),
+      seg([['', app.t('demo.season_auto')], ...['land_prep', 'planting', 'growing', 'harvest'].map(p => [p, app.t(`phase.${p}`)])], phaseNow, (v) => {
+        app.meta.set('demoSeasonPhase', v); toast(app.t('demo.done'));
+      }, app.t('demo.season'))));
     if (!app.api.adminKey) { wrap.replaceChildren(...blocks); return; }
     let gls, flags, queue, mel, audit;
     try {
@@ -124,5 +138,5 @@ export async function demoScreen(app) {
     wrap.replaceChildren(...blocks);
   };
   await draw();
-  return wrap;
+  return h('div', { class: 'demo' }, pageHead(app.t('demo.kicker'), app.t('demo.title')), wrap);
 }
