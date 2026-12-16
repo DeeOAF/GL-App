@@ -19,13 +19,14 @@ test('datasetPath picks pilot files only for register, members and workplan', ()
 
 test('pilot people are codes, not real names or phone numbers', () => {
   for (const gl of register.gls) {
+    if (gl.internalDemo) { assert.equal(gl.name, 'Demo ya ndani'); assert.equal(gl.phone, '0700000000'); continue; }
     assert.match(gl.name, /^Kiongozi \d{2}$/);
     assert.match(gl.phone, /^07000000\d{2}$/);
   }
   for (const m of members) {
     assert.match(m.name, /^Mkulima \d{2}$/);
     assert.match(m.phone, /^07110\d{2}0\d{2}$/);
-    assert.match(m.id, /^m-p\d{4}$/);
+    assert.match(m.id, m.groupId === 'grp-demo' ? /^m-d\d{3}$/ : /^m-p\d{4}$/);
   }
   const keys = new Set(members.flatMap(m => [...Object.keys(m), ...Object.keys(m.loan)]));
   for (const k of ['partner_id', 'partner', 'external_id', 'odooId']) assert.ok(!keys.has(k), `unexpected key ${k}`);
@@ -70,4 +71,26 @@ test('the mock backend starts from the pilot dataset and logs a pilot GL in', as
   assert.ok(g.ok, JSON.stringify(g));
   assert.equal(g.data.members.length, members.filter(m => m.groupId === gl.groupId).length);
   assert.ok(g.data.members[0].loan);
+});
+
+test('the internal demo login is a de-identified copy of one real pilot group', () => {
+  const gl = register.gls.find(x => x.internalDemo);
+  assert.ok(gl, 'internal demo GL missing');
+  assert.equal(register.gls.filter(x => x.internalDemo).length, 1);
+  const g = register.groups.find(x => x.id === gl.groupId);
+  assert.equal(g.glId, gl.id);
+  const src = register.groups.find(x => x.id === g.demoOf);
+  assert.ok(src && !src.demoOf, 'demo must copy a real pilot group');
+  const copy = members.filter(m => m.groupId === g.id);
+  const orig = members.filter(m => m.groupId === src.id);
+  assert.equal(copy.length, orig.length);
+  assert.deepEqual(copy.map(m => m.crops), orig.map(m => m.crops));
+  assert.ok(copy.some(m => m.crops.some(p => p.seedKg > 0)), 'demo group should carry seed quantities from Odoo');
+});
+
+test('crop entries carry seed kg from Odoo, never a made-up acreage', () => {
+  for (const m of members) for (const p of m.crops) {
+    assert.equal(p.acres, null);
+    assert.ok(p.seedKg === null || p.seedKg >= 0);
+  }
 });

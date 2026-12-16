@@ -1,6 +1,8 @@
 // Group members (FR4): summary, a card per farmer with status, tap for detail, call or SMS.
 import { h, icon } from '../dom.js';
 import { sheet, statusChip, progressBar, emptyState } from '../components.js';
+import { memberEstimates } from '../../core/yieldcalc.js';
+import { overrides } from './yield.js';
 
 export const cropStage = (app, m) => {
   const p = m.crops?.[0];
@@ -10,8 +12,33 @@ export const cropStage = (app, m) => {
   const name = crop ? app.pick(crop.name) : p.crop;
   return p.stage ? `${name} · ${stage ? app.pick(stage.name) : p.stage}` : name;
 };
-const acres = (m) => (m.crops || []).reduce((s, p) => s + (p.acres || 0), 0);
-const hasAcres = (m) => (m.crops || []).some(p => p.acres != null);
+const estimates = (app, m) => memberEstimates(app.rules.yieldFactors, app.rules.seedRates, m, app.session.profile?.region, overrides(app));
+const fmtYield = (app, v) => app.i18n.num(v, v < 10 ? 1 : 0);
+/** One line for the card: expected yield of the first crop that has an estimate. */
+function yieldLine(app, m) {
+  const e = estimates(app, m).find(x => x.estimate);
+  if (!e) return null;
+  const unit = app.t(`unit.${e.estimate.unit}`);
+  const same = e.crop === m.crops?.[0]?.crop; // crop already named on the line above
+  return h('span', { class: 'yield-line num' }, app.t(same ? 'members.expected_short' : 'members.expected_short_crop', { v: fmtYield(app, e.estimate.total), unit, crop: app.t(`crop.${e.crop}`) }));
+}
+/** Detail section: expected yield per crop, with range, acres and where the acres came from. */
+function yieldSection(app, m, closeSheet) {
+  const list = estimates(app, m);
+  if (!list.length) return null;
+  return h('section', { class: 'expected' },
+    h('h3', {}, app.t('members.expected_yield'), ' ', h('span', { class: 'estimate-label' }, app.t('yield.estimate'))),
+    h('dl', { class: 'kvs' }, list.map(x => {
+      const unit = x.estimate ? app.t(`unit.${x.estimate.unit}`) : '';
+      const acresTxt = x.acres ? app.t(`members.acres_from_${x.acresSource}`, { n: app.i18n.num(x.acres, 2) }) : app.t('members.acres_unknown');
+      const val = x.estimate
+        ? [h('b', { class: 'num' }, `${fmtYield(app, x.estimate.total)} ${unit}`), h('small', { class: 'num muted' }, app.t('yield.range', { low: fmtYield(app, x.estimate.low), high: fmtYield(app, x.estimate.high), unit }))]
+        : [h('small', { class: 'muted' }, app.t(x.hasFactor ? 'yield.need_acres' : 'members.no_factor'))];
+      return h('div', { class: 'kv' }, h('dt', {}, app.t(`crop.${x.crop}`), h('small', { class: 'muted' }, acresTxt)), h('dd', { class: 'stack' }, ...val));
+    })),
+    h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onClick: () => { closeSheet?.(); app.go('yield'); } }, app.t('members.open_yield')));
+}
+const acreTotal = (app, m) => estimates(app, m).reduce((s, x) => s + (x.acres || 0), 0);
 const kes = (app, n) => `KES ${app.i18n.num(Math.round(n || 0), 0)}`;
 /** Odoo enrollment status for the farmer's loan (pilot dataset). */
 export const deliveryChip = (app, d) => h('span', { class: `chip dlv dlv-${d}` }, app.t(`delivery.${d}`));
@@ -58,6 +85,7 @@ export async function membersScreen(app) {
               h('b', {}, m.name),
               h('span', { class: 'num muted' }, m.phone),
               h('span', { class: 'muted' }, cropStage(app, m)),
+              yieldLine(app, m),
               m.loan ? h('span', { class: 'mc-row' }, deliveryChip(app, m.loan.delivery), h('small', { class: 'num muted' }, `${kes(app, m.loan.repaid)} / ${kes(app, m.loan.amount)}`)) : null,
               h('span', { class: 'mc-row' }, statusChip(app, s), h('small', { class: 'num muted' }, app.t('members.visits_n', { n: m.visits, of: app.cfg.VISITS_PER_SEASON }))))),
           h('div', { class: 'mc-actions' }, contactLinks(app, m)));
@@ -73,12 +101,13 @@ export function memberSheet(app, m) {
     body: h('div', { class: 'member-detail' },
       h('div', { class: 'md-status' }, statusChip(app, s)),
       h('dl', { class: 'kvs' },
-        row('members.acres', hasAcres(m) ? app.i18n.num(acres(m), 2) : '—'),
+        row('members.acres', acreTotal(app, m) ? (estimates(app, m).some(x => x.acresSource === 'seed') ? app.t('members.acres_from_seed', { n: app.i18n.num(acreTotal(app, m), 2) }) : app.i18n.num(acreTotal(app, m), 2)) : '—'),
         row('members.crop_stage', cropStage(app, m)),
         row('members.visits', app.t('members.visits_n', { n: m.visits, of: app.cfg.VISITS_PER_SEASON })),
         row('members.last_visit', m.lastVisitDaysAgo == null ? app.t('members.no_visit_yet') : app.t('members.days_ago', { n: m.lastVisitDaysAgo })),
         h('div', { class: 'kv' }, h('dt', {}, app.t('members.repayment')), h('dd', {}, h('span', { class: 'num' }, `${m.repaidPct}%`), progressBar(m.repaidPct / 100, app.t('members.repayment')))),
         row('members.phone', m.phone)),
+      yieldSection(app, m, () => close()),
       m.loan ? h('section', { class: 'loan' },
         h('h3', {}, app.t('members.loan')),
         h('dl', { class: 'kvs' },

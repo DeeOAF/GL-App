@@ -1,9 +1,9 @@
 // Offline-first shell (NFR1). App files are cached on install and served cache-first, refreshed in
 // the background. API calls are never cached: the app's own sync queue handles them.
-const VERSION = 'gl-app-v0.4.0';
+const VERSION = 'gl-app-v0.5.0';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon.svg', 'assets/tupande-by-oaf-horizontal.png',
-  'config/app-config.json', 'config/flags.json', 'config/status-rules.json', 'config/task-types.json', 'config/yield-factors.json', 'config/season-calendar.json',
+  'config/app-config.json', 'config/flags.json', 'config/status-rules.json', 'config/task-types.json', 'config/yield-factors.json', 'config/season-calendar.json', 'config/seed-rates.json',
   'i18n/sw.json', 'i18n/en.json',
   'fixtures/register.json', 'fixtures/members.json', 'fixtures/workplan.json', 'fixtures/content.json', 'fixtures/advice.json',
   'fixtures/pilot/register.json', 'fixtures/pilot/members.json', 'fixtures/pilot/workplan.json', 'src/core/dataset.js',

@@ -1,11 +1,11 @@
 // Quick yield estimate (AC-Y1..Y6). Always labelled "Estimate". Factors come from config.
 import { h, icon } from '../dom.js';
 import { sheet, seg, field, select, emptyState } from '../components.js';
-import { estimate, groupEstimate, compareActuals } from '../../core/yieldcalc.js';
+import { estimate, groupEstimate, compareActuals, plotAcres } from '../../core/yieldcalc.js';
 
 let state = { crop: null, view: 'total' };
 
-function overrides(app) {
+export function overrides(app) {
   const o = {};
   for (const i of app.cache.yield?.inputs || []) o[`${i.memberId}:${i.crop}`] = i;
   for (const e of app.cache.outbox || []) if (e.type === 'yield_input' && !e.failed) o[`${e.payload.memberId}:${e.payload.crop}`] = e.payload;
@@ -22,7 +22,7 @@ export async function yieldScreen(app) {
   const region = app.session.profile?.region;
   const crops = Object.keys(table.crops);
   if (!state.crop) state.crop = crops.find(c => members.some(m => m.crops.some(p => p.crop === c))) || crops[0];
-  const g = groupEstimate(table, members, state.crop, region, overrides(app));
+  const g = groupEstimate(table, members, state.crop, region, overrides(app), app.rules.seedRates);
   const unit = app.t(`unit.${g.unit}`);
   const perAcre = state.view === 'per_acre';
   const fmt = (v) => app.i18n.num(v, v < 10 ? 1 : 0);
@@ -53,7 +53,7 @@ export async function yieldScreen(app) {
           h('span', { class: 'rank num' }, String(i + 1)),
           h('span', { class: 'rk-main' },
             h('b', {}, r.member.name),
-            h('small', { class: 'muted' }, `${r.variety || app.t('yield.variety_unknown')} · ${app.t('yield.acres_n', { n: app.i18n.num(r.acres, 2) })}`),
+            h('small', { class: 'muted' }, `${r.variety || app.t('yield.variety_unknown')} · ${app.t(r.acresSource === 'seed' ? 'yield.acres_seed' : 'yield.acres_n', { n: app.i18n.num(r.acres, 2) })}`),
             h('span', { class: 'rk-bar' }, h('span', { style: { width: `${((perAcre ? r.perAcre : r.total) / max) * 100}%` } }))),
           h('span', { class: 'rk-val num' }, fmt(perAcre ? r.perAcre : r.total), h('small', {}, unit)))))) : null,
       g.missing.length ? h('section', { class: 'no-acres' },
@@ -74,7 +74,9 @@ function memberYieldSheet(app, m, crop) {
   const o = overrides(app)[`${m.id}:${crop}`] || {};
   const varieties = [['', app.t('yield.variety_unknown')], ...new Set([...Object.keys(c.varieties || {}), ...Object.values(c.regions || {}).flatMap(r => Object.keys(r.varieties || {})), plot.variety].filter(Boolean))].map(v => (Array.isArray(v) ? v : [v, v]));
   const variety = select(varieties, o.variety ?? plot.variety ?? '');
-  const acresIn = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: '0.25', value: String(o.acres ?? plot.acres ?? '') });
+  const pa = plotAcres(app.rules.seedRates, { ...plot, crop }, o);
+  const acresIn = h('input', { type: 'number', inputmode: 'decimal', min: '0', step: '0.05', value: String(pa.acres ?? '') });
+  const seedHint = pa.source === 'seed' ? h('p', { class: 'hint' }, app.t('yield.seed_hint', { kg: app.i18n.num(plot.seedKg, 1), n: app.i18n.num(pa.acres, 2) })) : null;
   const out = h('div', { class: 'est-out', 'aria-live': 'polite' });
   const unit = app.t(`unit.${c.unit}`);
   const region = app.session.profile?.region;
@@ -108,6 +110,7 @@ function memberYieldSheet(app, m, crop) {
     title: `${m.name} · ${app.t(`crop.${crop}`)}`,
     body: h('div', { class: 'yield-detail' },
       h('div', { class: 'two' }, field(app.t('yield.variety'), variety), field(app.t('yield.acres'), acresIn)),
+      seedHint,
       out,
       h('button', { type: 'button', class: 'btn btn-green btn-block', onClick: async () => {
         const e = calc();

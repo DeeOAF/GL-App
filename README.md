@@ -7,7 +7,7 @@ An offline-first mobile web app (PWA) for Group Leaders, for smartphones and tab
 Every external system runs on **mock adapters**. The app starts from the **pilot dataset**
 (`fixtures/pilot/`): 40 real Mount Kenya and Coast groups from Odoo, with their real loan products,
 enrollment dates, delivery status and repayment. Group names are real; **every farmer and Group
-Leader name and phone number is replaced with a code**. Advice and yield factors are still placeholders.
+Leader name and phone number is replaced with a code**. Advice, yield factors and seed rates (used to estimate acres from seed bought) are still placeholders.
 Trainings: the seven original crops are placeholders; **potato, managu, kale and cabbage are curated drafts** from
 public sources (KALRO, SHEP, CIP and others), with drawn pictures, a quiz with explanations, season nudges and a
 Guru score. They need agronomy and Kiswahili review before GLs use them (DECISIONS 9a-9c).
@@ -57,6 +57,10 @@ number below, PIN `1234`, activation code `111111` (first login on a device).
 |---|---|---|
 | 01–20 | Mount Kenya | e.g. 01 325015_KATHAMBALANI GROUP (MK B 2026 SR), 02 G3 2027 (chilli), 12 Kimuri Kiangatia Group (part delivered), 16 Muchicha (all delivered) |
 | 21–40 | Coast | e.g. 21 Dida Nyuki, 29 Manda Farmers, 40 UPENDO GROUP MISSIONS OF HOPE |
+
+**Internal demo login:** phone `0700000000`, PIN `1234`, code `111111`. It opens a de-identified copy of the
+best-filled Odoo group (Githaraini Group, 22 members) with expected yield worked out from seed bought.
+For internal demos only (DECISIONS.md 8b).
 
 The full list is in `fixtures/pilot/register.json`. Codes are one-time. Issue a new one with
 `node admin.js issue-code gl-p01` or on the demo controls page.
@@ -117,7 +121,7 @@ node e2e/smoke.mjs http://localhost:8080/
 | `src/services/advice-http.js` | Browser AdviceService that calls `api/advice` |
 | `lib/claude-advice.js` | Msaidizi AI helper: the Claude call (photo, web search), prompt, reply parsing, sources |
 | `api/advice.js` | Vercel function `POST /api/advice` (holds the API key) |
-| `config/` | Every tunable default and rule (flags, status rules, evidence per task type, yield factors) |
+| `config/` | Every tunable default and rule (flags, status rules, evidence per task type, yield factors, seed rates) |
 | `fixtures/pilot/` | Pilot dataset from Odoo (de-identified): register, members with loans, weekly plans |
 | `fixtures/` | Fictional register, members and weekly plans (used by the tests); placeholder content and advice |
 | `scripts/build-pilot-dataset.mjs` | Builds `fixtures/pilot/` from Odoo exports |

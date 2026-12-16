@@ -1,0 +1,18 @@
+{
+ "_label": "PLACEHOLDER seed rates (kg of seed per acre). TO CONFIRM with agronomy before use. Used only to estimate planted acres from seed bought in Odoo; the GL can correct the acres.",
+ "version": "seed-0.1",
+ "maxAcres": 10,
+ "crops": {
+  "maize": 10,
+  "beans": 30,
+  "soyabean": 25,
+  "groundnuts": 40,
+  "sunflower": 3,
+  "chia": 1,
+  "chilli": 0.1,
+  "potato": 800,
+  "cabbage": 0.1,
+  "kale": 0.1,
+  "nightshade": 0.1
+ }
+}

@@ -94,6 +94,28 @@ no call duration (the app cannot see whether the call connected).
 - Estimates are stored as snapshots when the GL saves inputs, for later accuracy analysis.
 - Indicators due 18 December. AC-Y7 (practice effects) not built, as specified.
 
+### 8a. Expected yield per group member, acres estimated from seed (TO CONFIRM)
+- Odoo has no acreage field. Planted acres are **estimated from the seed each farmer bought** in Odoo:
+  pack size in the product name (e.g. "2 KG Bag", "20 GM Unit") × quantity = `seedKg` per crop, then
+  `acres = seedKg ÷ seed rate`. Example: 4 kg of maize seed ÷ 10 kg/acre ≈ 0.4 acre.
+- Seed rates: `config/seed-rates.json`, **placeholders, TO CONFIRM with agronomy** (maize 10, beans 30,
+  soyabean 25, groundnuts 40, sunflower 3, chia 1, chilli 0.1, potato 800, cabbage / kale / managu 0.1 kg per acre).
+  Estimates are capped at `maxAcres` (10) to stop a bulk purchase giving an absurd figure.
+- Acres used, in order: the GL's correction, recorded acres (none in Odoo today), the seed estimate.
+  The screen always says where the acres came from ("~0.4 ekari (kutoka mbegu)").
+- Expected yield = acres × the yield factor (section 8, still **fictional**). It shows on each member
+  card, in the member detail (with range) and in the Yield screen ranking.
+- Crops with no yield factor (potato, cabbage, kale, managu) show "no yield factor yet"; no factor is invented.
+
+### 8b. Internal demo login (internal use only)
+- Phone `0700000000`, PIN `1234`, activation code `111111`. GL "Demo ya ndani", group `grp-demo`.
+- It is a copy of one real pilot group from the Odoo connector, chosen automatically by the dataset
+  builder as the best-filled one (most members with seed records): currently **Githaraini Group** (22 members,
+  maize, seed and delivery data). Same de-identification as the pilot: group name kept, farmers are
+  "Mkulima NN" with made-up phone numbers, ids `m-dNNN`, no Odoo ids.
+- It is a separate group so the 40 pilot GL logins are unaffected and demo activity doesn't touch them.
+- Pilot data re-pulled from Odoo on 16 Dec 2026 (617 orders, 1,400 order lines) to add seed quantities.
+
 ## 9. Tests and unlocks (AC9.3, AC9.4)
 `TEST_PASS_MARK: 0.7`, `TEST_MAX_ATTEMPTS: null` (unlimited), every attempt recorded.
 `unlock_rules: {}` means no gating. Example to gate Msaidizi: `{"msaidizi": {"requiresPassed": ["maize"]}}`.

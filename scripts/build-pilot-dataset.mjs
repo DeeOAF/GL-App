@@ -9,7 +9,10 @@
 //   groups_meta.json { "<client.group id>": { region, activationDate, clientsInGroup } }
 //
 // What is kept: real group names, region, loan product, enrollment date, order value, amount
-// repaid, delivery status, crop and seed variety from the order lines.
+// repaid, delivery status, crop, seed variety and seed bought (kg) from the order lines.
+// Acres are not in Odoo; the app estimates them from seed bought (config/seed-rates.json).
+// One extra group, "internal demo", copies the best-filled pilot group under its own login
+// (0700000000) for internal demos; it is the same de-identified data.
 // What is replaced: every farmer and Group Leader name and phone number, and every Odoo id.
 // Farmer codes are assigned per group in enrollment-date order, so a rebuild is stable.
 import fs from 'node:fs';
@@ -27,7 +30,14 @@ const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
 const eatDate = (s) => new Date(Date.parse(s.replace(' ', 'T') + 'Z') + 3 * 3600e3).toISOString().slice(0, 10);
 
 /** Crop and variety from an Odoo product name such as "[COST00626] Maize; Monsanto DK 777; 2 KG Bag [Stock]". */
-const CROP_WORDS = [['maize', 'maize'], ['bean', 'beans'], ['chilli', 'chilli'], ['chia', 'chia'], ['soya', 'soyabean'], ['sunflower', 'sunflower'], ['groundnut', 'groundnuts']];
+const CROP_WORDS = [['maize', 'maize'], ['bean', 'beans'], ['chilli', 'chilli'], ['chia', 'chia'], ['soya', 'soyabean'], ['soybean', 'soyabean'], ['sunflower', 'sunflower'], ['groundnut', 'groundnuts'],
+  ['potato', 'potato'], ['cabbage', 'cabbage'], ['nightshade', 'nightshade'], ['managu', 'nightshade'], ['sukuma', 'kale'], ['kale', 'kale']];
+/** Pack size in kg from a product name: "2 KG Bag" -> 2, "25 GM Unit" -> 0.025, "250GM" -> 0.25. */
+function packKg(productName) {
+  const m = productName.match(/(\d+(?:\.\d+)?)\s*(KG|GM|G)\b/i);
+  if (!m) return null;
+  return Number(m[1]) * (m[2].toUpperCase() === 'KG' ? 1 : 0.001);
+}
 function cropOf(productName) {
   const parts = productName.replace(/^\[[^\]]*\]\s*/, '').replace(/\s*\[[^\]]*\]$/, '').split(';').map(s => s.trim());
   const text = parts.slice(0, 2).join(' ').toLowerCase();
@@ -61,7 +71,7 @@ const groupList = [...groups.entries()].sort((a, b) =>
   regionOrder.indexOf(meta[a[0]].region) - regionOrder.indexOf(meta[b[0]].region) || a[1].name.localeCompare(b[1].name));
 
 const register = {
-  _label: 'PILOT DATASET from Odoo (enrollments since 1 Oct 2026, pulled 11 Dec 2026). Group names are real. Every Group Leader name, phone number, PIN and activation code here is made up.',
+  _label: 'PILOT DATASET from Odoo (enrollments since 1 Oct 2026, pulled 16 Dec 2026). Group names are real. Every Group Leader name, phone number, PIN and activation code here is made up.',
   tas: [
     { id: 'ta-mk', name: 'TA Mount Kenya (sample)' },
     { id: 'ta-coast', name: 'TA Coast (sample)' },
@@ -95,7 +105,10 @@ groupList.forEach(([odooGid, g], gi) => {
     const crops = new Map();
     for (const o of os) for (const l of linesByOrder.get(o.id) || []) {
       const c = cropOf(l.product_id[1]);
-      if (c && !crops.has(c.crop)) crops.set(c.crop, { crop: c.crop, variety: c.variety, acres: null, stage: null });
+      if (!c) continue;
+      if (!crops.has(c.crop)) crops.set(c.crop, { crop: c.crop, variety: c.variety, acres: null, seedKg: 0, stage: null });
+      const kg = packKg(l.product_id[1]);
+      if (kg) crops.get(c.crop).seedKg = Math.round((crops.get(c.crop).seedKg + kg * (l.product_uom_qty || 0)) * 1000) / 1000;
     }
     const id = `m-p${pad(n)}${pad(fi + 1)}`;
     ids.push({ id, repaid, amount, delivery });
@@ -121,6 +134,22 @@ groupList.forEach(([odooGid, g], gi) => {
   if (delivered.length) plan.push({ id: 'p-3', taskType: 'farm_visit', task: { sw: 'Tembelea wakulima waliopokea pembejeo', en: 'Visit farmers who have received their inputs' }, farmerIds: delivered, dueDay: 3, weight: 3 });
   workplan.plans[glId] = plan;
 });
+
+// Internal demo: a copy of the pilot group with the most members whose seed is known.
+{
+  const score = (g) => { const ms = membersOut.members.filter(m => m.groupId === g.id); return ms.filter(m => m.crops.some(c => c.seedKg > 0)).length * 10 + new Set(ms.map(m => m.loan.delivery)).size; };
+  const best = [...register.groups].sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id))[0];
+  const groupId = 'grp-demo', glId = 'gl-demo';
+  register.groups.push({ ...best, id: groupId, glId, demoOf: best.id });
+  register.gls.push({ id: glId, name: 'Demo ya ndani', phone: '0700000000', pin: '1234', arm: 'gl_tool_a', taId: register.gls.find(x => x.id === best.glId).taId, groupId, status: 'active', activationCode: '111111', internalDemo: true });
+  const idMap = new Map();
+  membersOut.members.filter(m => m.groupId === best.id).forEach((m, i) => {
+    const id = `m-d${pad(i + 1, 3)}`; idMap.set(m.id, id);
+    membersOut.members.push({ ...m, id, groupId });
+  });
+  workplan.plans[glId] = workplan.plans[best.glId].map(t => ({ ...t, farmerIds: Array.isArray(t.farmerIds) ? t.farmerIds.map(f => idMap.get(f)) : t.farmerIds }));
+  console.log(`internal demo = copy of ${best.id} (${best.name}), ${idMap.size} members`);
+}
 
 const outDir = path.join(ROOT, 'fixtures', 'pilot');
 fs.mkdirSync(outDir, { recursive: true });

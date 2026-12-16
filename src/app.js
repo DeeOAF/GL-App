@@ -58,10 +58,10 @@ function match(full) {
 }
 
 async function boot() {
-  const [appConfig, flagDefaults, statusRules, taskTypes, yieldFactors, sw, en, seasonCalendar] = await Promise.all([
+  const [appConfig, flagDefaults, statusRules, taskTypes, yieldFactors, sw, en, seasonCalendar, seedRates] = await Promise.all([
     json('config/app-config.json'), json('config/flags.json'), json('config/status-rules.json'),
     json('config/task-types.json'), json('config/yield-factors.json'), json('i18n/sw.json'), json('i18n/en.json'),
-    json('config/season-calendar.json'),
+    json('config/season-calendar.json'), json('config/seed-rates.json'),
   ]);
   const meta = new MetaStore(localStorage);
   const i18n = createI18n({ sw, en }, meta.get('lang', 'sw'));
@@ -99,7 +99,7 @@ async function boot() {
 
   const app = {
     mode, backend, api, session, meta, i18n, log, demo, online,
-    cfg: appConfig, rules: { statusRules, taskTypes, yieldFactors }, flagDefaults,
+    cfg: appConfig, rules: { statusRules, taskTypes, yieldFactors, seedRates }, flagDefaults,
     t: i18n.t, pick: i18n.pick,
     sync: null, cache: {},
     speech: new BrowserSpeechService(window),

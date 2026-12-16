@@ -430,7 +430,7 @@
  "delivery.partial": "Partly delivered",
  "delivery.pending": "Not yet delivered",
  "yield.no_acres_title": "{n} farmers without acres",
- "yield.no_acres_hint": "Odoo has no acreage. Tap a farmer to enter acres and the estimate will be worked out.",
+ "yield.no_acres_hint": "Odoo has no acreage and no seed record for these farmers. Tap a farmer to enter acres and the estimate will be worked out.",
  "yield.add_acres": "Add acres",
  "advice.ai_label": "AI advice from the web · not approved · {pct}% sure",
  "advice.ai_check": "This advice was made by AI from web sources. It is not One Acre Fund approved content. Check with your TA before the farmer buys or sprays anything.",
@@ -507,5 +507,16 @@
  "guru.points_note": "This counts towards your Guru score ({n}).",
  "guru.see_board": "See the Guru board",
  "guru.start": "Take any crop test to start scoring (up to {max}).",
- "consent.kicker": "Before you start"
+ "consent.kicker": "Before you start",
+ "yield.acres_seed": "~{n} acres (from seed)",
+ "yield.seed_hint": "Acres estimated from {kg} kg of seed bought: ~{n} acres. Correct it if it is wrong.",
+ "members.expected_yield": "Expected yield",
+ "members.expected_short": "Expected yield: ~{v} {unit}",
+ "members.acres_from_seed": "~{n} acres (from seed)",
+ "members.acres_from_gl": "{n} acres (set by you)",
+ "members.acres_from_recorded": "{n} acres",
+ "members.acres_unknown": "Acres not known",
+ "members.no_factor": "No yield factor for this crop yet",
+ "members.open_yield": "Open yield estimate",
+ "members.expected_short_crop": "Expected yield ({crop}): ~{v} {unit}"
 }

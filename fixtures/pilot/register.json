@@ -1,5 +1,5 @@
 {
- "_label": "PILOT DATASET from Odoo (enrollments since 1 Oct 2026, pulled 11 Dec 2026). Group names are real. Every Group Leader name, phone number, PIN and activation code here is made up.",
+ "_label": "PILOT DATASET from Odoo (enrollments since 1 Oct 2026, pulled 16 Dec 2026). Group names are real. Every Group Leader name, phone number, PIN and activation code here is made up.",
  "tas": [
   {
    "id": "ta-mk",
@@ -330,6 +330,15 @@
    "glId": "gl-p40",
    "activationDate": "2025-11-18",
    "clientsInGroup": 17
+  },
+  {
+   "id": "grp-demo",
+   "name": "Githaraini Group",
+   "region": "Mount Kenya",
+   "glId": "gl-demo",
+   "activationDate": "2026-01-10",
+   "clientsInGroup": 24,
+   "demoOf": "grp-p03"
   }
  ],
  "gls": [
@@ -772,6 +781,18 @@
    "groupId": "grp-p40",
    "status": "active",
    "activationCode": "111111"
+  },
+  {
+   "id": "gl-demo",
+   "name": "Demo ya ndani",
+   "phone": "0700000000",
+   "pin": "1234",
+   "arm": "gl_tool_a",
+   "taId": "ta-mk",
+   "groupId": "grp-demo",
+   "status": "active",
+   "activationCode": "111111",
+   "internalDemo": true
   }
  ]
 }

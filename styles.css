@@ -482,3 +482,11 @@ td.acts { display: flex; flex-wrap: wrap; gap: 6px; }
   .toasts { bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Expected yield on member card and detail */
+.yield-line { color: var(--green-dark); font-size: .92rem; font-weight: 600; margin-top: 2px; }
+.member-detail .expected { margin-top: 14px; padding: 4px 14px 12px; border-radius: var(--r-sm); background: var(--green-10); }
+.member-detail .expected h3 { margin: 10px 0 0; font-size: 1rem; }
+.expected .kv dt small { display: block; font-weight: 400; }
+.expected dd.stack { display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; }
+.expected .btn { margin-top: .5rem; }

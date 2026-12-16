@@ -112,10 +112,10 @@
     },
     "farmerIds": [
      "m-p0401",
-     "m-p0402",
-     "m-p0407",
      "m-p0408",
-     "m-p0409"
+     "m-p0412",
+     "m-p0413",
+     "m-p0414"
     ],
     "dueDay": 4,
     "weight": 2
@@ -492,11 +492,11 @@
      "en": "Remind farmers about repayment"
     },
     "farmerIds": [
-     "m-p1511",
-     "m-p1512",
      "m-p1513",
      "m-p1516",
-     "m-p1517"
+     "m-p1517",
+     "m-p1518",
+     "m-p1501"
     ],
     "dueDay": 4,
     "weight": 2
@@ -676,11 +676,11 @@
      "en": "Remind farmers about repayment"
     },
     "farmerIds": [
+     "m-p2010",
+     "m-p2013",
+     "m-p2015",
      "m-p2001",
-     "m-p2011",
-     "m-p2014",
-     "m-p2002",
-     "m-p2009"
+     "m-p2008"
     ],
     "dueDay": 4,
     "weight": 2
@@ -693,11 +693,11 @@
      "en": "Visit farmers who have received their inputs"
     },
     "farmerIds": [
+     "m-p2001",
      "m-p2002",
      "m-p2003",
      "m-p2004",
-     "m-p2005",
-     "m-p2006"
+     "m-p2005"
     ],
     "dueDay": 3,
     "weight": 3
@@ -993,11 +993,11 @@
      "en": "Remind farmers about repayment"
     },
     "farmerIds": [
-     "m-p3001",
      "m-p3002",
      "m-p3004",
      "m-p3005",
-     "m-p3006"
+     "m-p3006",
+     "m-p3007"
     ],
     "dueDay": 4,
     "weight": 2
@@ -1114,10 +1114,10 @@
     },
     "farmerIds": [
      "m-p3401",
+     "m-p3414",
      "m-p3408",
      "m-p3403",
-     "m-p3404",
-     "m-p3405"
+     "m-p3404"
     ],
     "dueDay": 4,
     "weight": 2
@@ -1298,6 +1298,36 @@
      "m-p4005",
      "m-p4003",
      "m-p4014"
+    ],
+    "dueDay": 4,
+    "weight": 2
+   }
+  ],
+  "gl-demo": [
+   {
+    "id": "p-1",
+    "taskType": "group_meeting",
+    "task": {
+     "sw": "Fanya mkutano wa kikundi",
+     "en": "Hold a group meeting"
+    },
+    "farmerIds": "all",
+    "dueDay": 2,
+    "weight": 2
+   },
+   {
+    "id": "p-2",
+    "taskType": "repayment_followup",
+    "task": {
+     "sw": "Wakumbushe wakulima kuhusu marejesho",
+     "en": "Remind farmers about repayment"
+    },
+    "farmerIds": [
+     "m-d001",
+     "m-d002",
+     "m-d003",
+     "m-d004",
+     "m-d005"
     ],
     "dueDay": 4,
     "weight": 2

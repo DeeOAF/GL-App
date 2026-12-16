@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { makeWorld, adminCall, loggedIn, readJson } from './helpers.js';
 import { statusOf, memberFacts, evidenceFor, evidenceSatisfied, isUnlocked, mergeFlags } from '../src/core/rules.js';
 import { parseStatusUtterance } from '../src/core/voice.js';
-import { estimate, groupEstimate, compareActuals, perAcreFactor } from '../src/core/yieldcalc.js';
+import { estimate, groupEstimate, compareActuals, perAcreFactor, acresFromSeed, plotAcres, memberEstimates } from '../src/core/yieldcalc.js';
 import { scoreTest } from '../src/core/training.js';
 import { fitWithin } from '../src/core/photo.js';
 import { redact, createLogger } from '../src/core/log.js';
@@ -198,4 +198,31 @@ test('NFR8 / AC1.7: logs redact PINs, tokens, codes and farmer data', () => {
   for (const secret of ['1234', 'tok_abc', '0711', '"X"']) assert.equal(s.includes(secret), false, secret);
   assert.ok(s.includes('gl-001'));
   assert.equal(redact('data:image/png;base64,xx'), '[data-url]');
+});
+
+test('acres are estimated from seed bought, and a GL correction wins', () => {
+  const rates = { maxAcres: 10, crops: { maize: 10, chilli: 0.1 } };
+  assert.equal(acresFromSeed(rates, 'maize', 8), 0.8);
+  assert.equal(acresFromSeed(rates, 'chilli', 0.02), 0.2);
+  assert.equal(acresFromSeed(rates, 'maize', 500), 10, 'capped at maxAcres');
+  assert.equal(acresFromSeed(rates, 'potato', 50), null, 'no rate, no guess');
+  assert.equal(acresFromSeed(rates, 'maize', 0), null);
+  assert.deepEqual(plotAcres(rates, { crop: 'maize', acres: null, seedKg: 4 }), { acres: 0.4, source: 'seed' });
+  assert.deepEqual(plotAcres(rates, { crop: 'maize', acres: 2, seedKg: 4 }), { acres: 2, source: 'recorded' });
+  assert.deepEqual(plotAcres(rates, { crop: 'maize', acres: null, seedKg: 4 }, { acres: 1.5 }), { acres: 1.5, source: 'gl' });
+});
+
+test('member expected yield uses seed acres; crops without a factor say so', () => {
+  const t = readJson('config/yield-factors.json');
+  const rates = readJson('config/seed-rates.json');
+  const m = { id: 'm-1', crops: [{ crop: 'maize', variety: 'X', acres: null, seedKg: 8 }, { crop: 'potato', variety: null, acres: null, seedKg: 50 }] };
+  const [maize, potato] = memberEstimates(t, rates, m, 'Coast');
+  assert.equal(maize.acresSource, 'seed');
+  assert.ok(Math.abs(maize.estimate.total - maize.acres * t.crops.maize.perAcre) < 1e-9);
+  assert.equal(potato.hasFactor, false);
+  assert.equal(potato.estimate, null);
+  const g = groupEstimate(t, [m], 'maize', 'Coast', {}, rates);
+  assert.equal(g.rows.length, 1);
+  assert.equal(g.rows[0].acresSource, 'seed');
+  assert.equal(g.missing.length, 0);
 });

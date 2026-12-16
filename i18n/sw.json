@@ -430,7 +430,7 @@
  "delivery.partial": "Amepokea sehemu",
  "delivery.pending": "Bado kupokea",
  "yield.no_acres_title": "Wakulima {n} bila ekari",
- "yield.no_acres_hint": "Ekari hazimo kwenye Odoo. Gusa mkulima kuweka ekari ili makadirio yahesabiwe.",
+ "yield.no_acres_hint": "Odoo haina ekari wala rekodi ya mbegu kwa wakulima hawa. Gusa mkulima kuweka ekari ili makadirio yahesabiwe.",
  "yield.add_acres": "Weka ekari",
  "advice.ai_label": "Ushauri wa AI kutoka mtandaoni · haujaidhinishwa · uhakika {pct}%",
  "advice.ai_check": "Ushauri huu umetolewa na AI kutoka vyanzo vya mtandaoni. Si maudhui yaliyoidhinishwa na One Acre Fund. Wasiliana na TA wako kabla mkulima hajanunua au kunyunyizia chochote.",
@@ -507,5 +507,16 @@
  "guru.points_note": "Alama hii inahesabiwa kwenye alama zako za Guru ({n}).",
  "guru.see_board": "Ona alama za Guru",
  "guru.start": "Fanya mtihani wa zao lolote kupata alama (hadi {max}).",
- "consent.kicker": "Kabla ya kuanza"
+ "consent.kicker": "Kabla ya kuanza",
+ "yield.acres_seed": "~{n} ekari (kutoka mbegu)",
+ "yield.seed_hint": "Ekari zimekadiriwa kutoka kilo {kg} za mbegu zilizonunuliwa: ~{n} ekari. Rekebisha kama si sahihi.",
+ "members.expected_yield": "Mavuno yanayotarajiwa",
+ "members.expected_short": "Mavuno yanayotarajiwa: ~{v} {unit}",
+ "members.acres_from_seed": "~{n} ekari (kutoka mbegu)",
+ "members.acres_from_gl": "{n} ekari (umeweka wewe)",
+ "members.acres_from_recorded": "{n} ekari",
+ "members.acres_unknown": "Ekari hazijulikani",
+ "members.no_factor": "Bado hakuna kipimo cha mavuno kwa zao hili",
+ "members.open_yield": "Fungua makadirio ya mavuno",
+ "members.expected_short_crop": "Mavuno yanayotarajiwa ({crop}): ~{v} {unit}"
 }

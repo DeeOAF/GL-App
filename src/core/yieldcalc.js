@@ -26,15 +26,43 @@ export function estimate(table, { crop, region, variety, acres }) {
   };
 }
 
+/** Planted acres estimated from seed bought (kg) and a placeholder seed rate (kg/acre). */
+export function acresFromSeed(rates, crop, seedKg) {
+  const r = rates?.crops?.[crop];
+  if (!(r > 0) || !(seedKg > 0)) return null;
+  const a = seedKg / r;
+  return Math.min(Math.round(a * 100) / 100, rates.maxAcres ?? Infinity);
+}
+
+/** Acres to use for one plot: GL correction first, then recorded acres, then the seed estimate. */
+export function plotAcres(rates, plot, override = {}) {
+  if (override.acres > 0) return { acres: override.acres, source: 'gl' };
+  if (plot.acres > 0) return { acres: plot.acres, source: 'recorded' };
+  const a = acresFromSeed(rates, plot.crop, plot.seedKg);
+  return a ? { acres: a, source: 'seed' } : { acres: null, source: null };
+}
+
+/** Expected yield per crop for one member (members screen). */
+export function memberEstimates(table, rates, member, region, overrides = {}) {
+  return (member.crops || []).map(p => {
+    const o = overrides[`${member.id}:${p.crop}`] || {};
+    const { acres, source } = plotAcres(rates, p, o);
+    const variety = o.variety ?? p.variety;
+    const hasFactor = perAcreFactor(table, p.crop, region, variety) != null;
+    return { crop: p.crop, variety, acres, acresSource: source, hasFactor, estimate: estimate(table, { crop: p.crop, region, variety, acres }) };
+  });
+}
+
 /** Group view: members growing the crop, ranked by estimate. */
-export function groupEstimate(table, members, crop, region, overrides = {}) {
+export function groupEstimate(table, members, crop, region, overrides = {}, rates = null) {
   const rows = [], missing = []; // missing: grows the crop but has no acreage yet
   for (const m of members) {
     for (const p of m.crops || []) {
       if (p.crop !== crop) continue;
       const o = overrides[`${m.id}:${crop}`] || {};
-      const e = estimate(table, { crop, region, variety: o.variety ?? p.variety, acres: o.acres ?? p.acres });
-      if (e) rows.push({ member: m, variety: o.variety ?? p.variety, ...e });
+      const { acres, source } = plotAcres(rates, p, o);
+      const e = estimate(table, { crop, region, variety: o.variety ?? p.variety, acres });
+      if (e) rows.push({ member: m, variety: o.variety ?? p.variety, acresSource: source, ...e });
       else missing.push({ member: m, variety: o.variety ?? p.variety });
     }
   }
